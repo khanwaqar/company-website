@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { FaPaperPlane, FaCheck, FaCalendarAlt, FaPhone, FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa'
 import { TechBackgrounds, applyBackground } from '../components/Backgrounds'
+import { emailDraftUrl, formatContactDraft, whatsappDraftUrl } from '../lib/contactDraft'
 
 export default function Contact() {
   const [formState, setFormState] = useState({
@@ -13,7 +14,7 @@ export default function Contact() {
     timeline: '',
     message: ''
   })
-  const [isSent, setIsSent] = useState(false)
+  const [contactDraft, setContactDraft] = useState('')
 
   const handleChange = (e) => {
     setFormState({
@@ -144,13 +145,8 @@ export default function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
           >
-            {!isSent ? (
-              <form action="https://formsubmit.co/d9e1fa237cdac998e5a83b7964251e33" method="POST" className="space-y-6 bg-white/80 backdrop-blur-sm rounded-2xl p-8 border border-neutral-200/50 shadow-sm">
-                <input type="hidden" name="_subject" value="New Nestcraft website enquiry" />
-                <input type="hidden" name="_replyto" value={formState.email} />
-                <input type="hidden" name="_template" value="table" />
-                <input type="hidden" name="_next" value="https://www.nestcraftsol.com/contact?submitted=1" />
-                <input type="hidden" name="_url" value="https://www.nestcraftsol.com/contact" />
+            {!contactDraft ? (
+              <form onSubmit={(e) => { e.preventDefault(); setContactDraft(formatContactDraft(formState)) }} className="space-y-6 bg-white/80 backdrop-blur-sm rounded-2xl p-8 border border-neutral-200/50 shadow-sm">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label htmlFor="name" className="block text-sm font-medium text-neutral-700 mb-2">
@@ -246,6 +242,7 @@ export default function Contact() {
                     id="message"
                     name="message"
                     required
+                    maxLength={2000}
                     rows="5"
                     value={formState.message}
                     onChange={handleChange}
@@ -271,30 +268,23 @@ export default function Contact() {
                 className="bg-green-50 border border-green-200 rounded-2xl p-8 text-center"
               >
                 <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <FaCheck className="w-8 h-8 text-green-600" />
+                  <FaPaperPlane className="w-8 h-8 text-green-600" />
                 </div>
-                <h3 className="text-2xl font-bold text-neutral-900 mb-4">Message Sent Successfully!</h3>
+                <h3 className="text-2xl font-bold text-neutral-900 mb-4">Your message is ready to send</h3>
                 <p className="text-neutral-600 mb-6">
-                  Thanks for reaching out, {formState.name}! Your message was submitted. We’ll review your requirements and respond as soon as we can.
+                  Choose Email or WhatsApp and press Send in that app. This website does not send automatically. If neither app opens, copy the draft below and send it manually.
                 </p>
-                <div className="space-y-2 text-sm text-neutral-500">
-                  <p>For urgent inquiries, contact us directly by phone or WhatsApp.</p>
+                <textarea aria-label="Your message draft" readOnly value={contactDraft} rows={6} className="mb-5 w-full rounded-xl border border-neutral-300 bg-white p-3 text-left text-sm text-neutral-700" />
+                <div className="flex flex-col justify-center gap-3 sm:flex-row">
+                  <a href={emailDraftUrl(contactDraft)} className="rounded-lg bg-orange-600 px-6 py-3 font-semibold text-white">Open email draft</a>
+                  <a href={whatsappDraftUrl(contactDraft)} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-green-600 px-6 py-3 font-semibold text-green-800">Open WhatsApp draft</a>
                 </div>
                 <button
-                  onClick={() => {
-                    setIsSent(false)
-                    setFormState({
-                      name: '',
-                      email: '',
-                      company: '',
-                      budget: '',
-                      timeline: '',
-                      message: ''
-                    })
-                  }}
+                  type="button"
+                  onClick={() => setContactDraft('')}
                   className="mt-6 text-orange-600 hover:text-orange-700 font-semibold transition-colors duration-200"
                 >
-                  Send another message
+                  Edit message
                 </button>
               </motion.div>
             )}

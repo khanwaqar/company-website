@@ -1,9 +1,10 @@
 // pages/ContactPage.jsx
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { FaPaperPlane, FaCheck, FaCalendarAlt, FaEnvelope, FaRocket, FaUsers, FaLightbulb, FaPhone, FaMapMarkerAlt } from 'react-icons/fa'
+import { FaPaperPlane, FaCalendarAlt, FaEnvelope, FaRocket, FaUsers, FaLightbulb, FaPhone, FaMapMarkerAlt } from 'react-icons/fa'
 import { FiMessageSquare, FiUser, FiMail, FiDollarSign, FiClock, FiArrowRight } from 'react-icons/fi'
 import { Helmet } from 'react-helmet-async'
+import { emailDraftUrl, formatContactDraft, whatsappDraftUrl } from '../lib/contactDraft'
 
 export default function ContactPage() {
   const [formState, setFormState] = useState({
@@ -14,7 +15,7 @@ export default function ContactPage() {
     message: '',
     interestedInOffshoreTeam: false
   })
-  const [isSent, setIsSent] = useState(() => new URLSearchParams(window.location.search).get('submitted') === '1')
+  const [contactDraft, setContactDraft] = useState('')
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target
@@ -24,11 +25,13 @@ export default function ContactPage() {
     })
   }
 
-  const handleSubmit = () => {
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    setContactDraft(formatContactDraft(formState))
     if (window.gtag) {
       window.gtag('event', 'form_submit', {
         event_category: 'lead',
-        event_label: 'contact_form',
+        event_label: 'contact_draft_created',
       });
     }
   }
@@ -228,22 +231,14 @@ export default function ContactPage() {
 
           {/* Form */}
           <div className="lg:col-span-2">
-            {!isSent ? (
+            {!contactDraft ? (
               <motion.form
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 onSubmit={handleSubmit}
-                action="https://formsubmit.co/d9e1fa237cdac998e5a83b7964251e33"
-                method="POST"
                 className="bg-white rounded-3xl p-8 border border-gray-200 shadow-lg hover:shadow-xl transition-all duration-300"
               >
-                <input type="hidden" name="_subject" value="New Nestcraft website enquiry" />
-                <input type="hidden" name="_replyto" value={formState.email} />
-                <input type="hidden" name="_template" value="table" />
-                <input type="hidden" name="_next" value="https://www.nestcraftsol.com/contact?submitted=1" />
-                <input type="hidden" name="_url" value="https://www.nestcraftsol.com/contact" />
-                <input type="hidden" name="additional_support" value={formState.interestedInOffshoreTeam ? 'Migration or team training requested' : 'No additional support selected'} />
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-3 flex items-center">
@@ -323,6 +318,7 @@ export default function ContactPage() {
                   <textarea
                     name="message"
                     required
+                    maxLength={2000}
                     rows="5"
                     value={formState.message}
                     onChange={handleChange}
@@ -368,25 +364,16 @@ export default function ContactPage() {
                 className="bg-gradient-to-br from-green-50 to-emerald-50 border border-green-200 rounded-3xl p-12 text-center shadow-lg"
               >
                 <div className="w-20 h-20 bg-gradient-to-r from-green-500 to-emerald-500 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
-                  <FaCheck className="w-8 h-8 text-white" />
+                  <FaPaperPlane className="w-8 h-8 text-white" />
                 </div>
-                <h3 className="text-3xl font-bold text-gray-900 mb-4">Message Sent Successfully!</h3>
+                <h3 className="text-3xl font-bold text-gray-900 mb-4">Your message is ready to send</h3>
                 <p className="text-lg text-gray-600 mb-6 leading-relaxed">
-                  Thank you. Your message was submitted. We’ll review your requirements and reply to the email address you provided.
+                  Choose Email or WhatsApp and press Send in that app. This website does not send automatically. If neither app opens, copy the draft below and send it manually.
                 </p>
+                <textarea aria-label="Your message draft" readOnly value={contactDraft} rows={7} className="mb-6 w-full rounded-xl border border-gray-300 bg-white p-3 text-left text-sm text-gray-700" />
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <motion.button
-                    onClick={() => {
-                      setIsSent(false)
-                      window.history.replaceState({}, '', '/contact')
-                      setFormState({ name: '', email: '', budget: '', timeline: '', message: '', interestedInOffshoreTeam: false })
-                    }}
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="bg-gradient-to-r from-orange-500 to-blue-500 text-white px-8 py-3 rounded-xl font-semibold hover:shadow-lg transition-all duration-300"
-                  >
-                    Send Another Message
-                  </motion.button>
+                  <motion.a href={emailDraftUrl(contactDraft)} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="bg-gradient-to-r from-orange-500 to-blue-500 text-white px-8 py-3 rounded-xl font-semibold hover:shadow-lg transition-all duration-300">Open email draft</motion.a>
+                  <motion.a href={whatsappDraftUrl(contactDraft)} target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="rounded-xl border border-green-600 px-8 py-3 font-semibold text-green-800 hover:bg-green-50">Open WhatsApp draft</motion.a>
                   <motion.a
                     href="/work"
                     whileHover={{ scale: 1.05 }}
@@ -396,6 +383,7 @@ export default function ContactPage() {
                     View Our Work
                   </motion.a>
                 </div>
+                <button type="button" onClick={() => setContactDraft('')} className="mt-6 text-sm font-semibold text-orange-700 underline">Edit message</button>
               </motion.div>
             )}
           </div>
