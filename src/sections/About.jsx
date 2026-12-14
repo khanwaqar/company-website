@@ -6,9 +6,9 @@ import { applyBackground } from '../components/Backgrounds'
 export default function About() {
   const stats = [
     { number: "8+", label: "Years Experience" },
-    { number: "50+", label: "Projects Delivered" },
-    { number: "100%", label: "Client Satisfaction" },
-    { number: "24/7", label: "Support" }
+    { number: "Websites", label: "Business and e-commerce" },
+    { number: "Software", label: "Built around requirements" },
+    { number: "Projects", label: "Short and long engagements" }
   ]
 
   const values = [
@@ -194,7 +194,7 @@ export default function About() {
               whileTap={{ scale: 0.95 }}
               className="inline-block bg-gradient-to-r from-orange-500 to-blue-500 text-white px-8 py-3 rounded-lg font-semibold hover:shadow-lg transition-shadow duration-200 shadow-md"
             >
-              Start Your Project
+              Discuss your project
             </motion.a>
           </div>
         </motion.div>

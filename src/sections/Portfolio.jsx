@@ -246,7 +246,7 @@ export default function Portfolio() {
               whileTap={{ scale: 0.95 }}
               className="inline-block bg-gradient-to-r from-orange-500 to-blue-500 text-white px-8 py-3 rounded-lg font-semibold hover:shadow-lg transition-shadow duration-200 shadow-md"
             >
-              Start Your Project
+              Discuss your project
             </motion.a>
           </div>
         </motion.div>

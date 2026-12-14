@@ -119,7 +119,7 @@ export default function Contact() {
               <h3 className="text-2xl font-bold text-neutral-900 mb-6">Get In Touch</h3>
               <p className="text-neutral-600 mb-8">
                 Have an idea? Let's discuss how we can turn it into a successful digital product. 
-                We typically respond within 2-4 hours during business days.
+                Share your requirements by email, phone or WhatsApp. We’ll confirm the project scope and price before work begins.
               </p>
             </div>
 
@@ -142,8 +142,8 @@ export default function Contact() {
                   <FaCalendarAlt className="w-6 h-6 text-blue-600" />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-neutral-900">Free Consultation</h4>
-                  <p className="text-neutral-600">15-30 minute discovery call</p>
+                  <h4 className="font-semibold text-neutral-900">Discuss your project</h4>
+                  <p className="text-neutral-600">Contact us to discuss your requirements</p>
                 </div>
               </div>
 
@@ -153,7 +153,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <h4 className="font-semibold text-neutral-900">Location</h4>
-                  <p className="text-neutral-600">Remote - Worldwide</p>
+                <p className="text-neutral-600">Working remotely with businesses in Pakistan and worldwide</p>
                 </div>
               </div>
             </div>
@@ -314,11 +314,10 @@ export default function Contact() {
                 </div>
                 <h3 className="text-2xl font-bold text-neutral-900 mb-4">Message Sent Successfully!</h3>
                 <p className="text-neutral-600 mb-6">
-                  Thanks for reaching out, {formState.name}! We've received your message and will get back to you within 24 hours.
+                  Thanks for reaching out, {formState.name}! Your message was submitted. We’ll review your requirements and respond as soon as we can.
                 </p>
                 <div className="space-y-2 text-sm text-neutral-500">
-                  <p>📧 You'll receive a confirmation email shortly</p>
-                  <p>⏰ Typical response time: 2-4 hours</p>
+                  <p>For urgent inquiries, contact us directly by phone or WhatsApp.</p>
                 </div>
                 <button
                   onClick={() => {

@@ -16,8 +16,6 @@ export const projectsData = [
       "Rule-based and statistical data validation",
       "Monitoring dashboard for data quality issues"
     ],
-    impact:
-      "Improved listing accuracy by ~87% and reduced manual QA time by ~60%.",
     techStack: {
       frontend: "Symfony (Twig)",
       backend: "PHP, Symfony",
@@ -58,8 +56,6 @@ export const projectsData = [
       "User preference driven personalization",
       "Responsive Next.js frontend with offline caching"
     ],
-    impact:
-      "Increased average session duration by 2.5x and CTR on recommendations significantly improved.",
     techStack: {
       frontend: "Next.js (React)",
       backend: "Node.js, Express",
@@ -99,8 +95,6 @@ export const projectsData = [
       "Milestones, bids, and dispute resolution",
       "Search and filtering for freelancers"
     ],
-    impact:
-      "Onboarded 120+ freelancers and facilitated $25K+ in transactions in the first quarter after launch.",
     techStack: {
       frontend: "Next.js",
       backend: "Nest.js (Node.js)",
@@ -139,8 +133,6 @@ export const projectsData = [
       "Printable invoices & sales reports",
       "Offline-first sync with conflict resolution"
     ],
-    impact:
-      "Reduced average checkout time by ~40% and improved stock accuracy for clients.",
     techStack: {
       frontend: "React (Vite)",
       backend: "Node.js",
@@ -177,8 +169,6 @@ export const projectsData = [
       "WooCommerce integration",
       "SEO & performance tuning"
     ],
-    impact:
-      "Increased monthly online orders and improved mobile conversion rates.",
     techStack: {
       frontend: "WordPress (PHP, Bootstrap)",
       backend: "PHP, MySQL",
@@ -218,8 +208,6 @@ export const projectsData = [
       "Portfolio and risk dashboard",
       "Order management & alerts"
     ],
-    impact:
-      "Enabled automated strategy execution with reduced latency and centralized portfolio tracking.",
     techStack: {
       frontend: "Angular",
       backend: "Node.js, PHP",
@@ -259,8 +247,6 @@ export const projectsData = [
       "Personalized deal recommendations",
       "Realtime feed with caching"
     ],
-    impact:
-      "Published 10K+ deals daily with high category accuracy and improved engagement for users.",
     techStack: {
       frontend: "Next.js",
       backend: "Python (scrapers), Flask",
@@ -298,8 +284,6 @@ export const projectsData = [
       "Responsive UI & minimal animations",
       "Error handling & offline fallback"
     ],
-    impact:
-      "Delivered a small, fast UX for frequent weather checks and improved load times with caching.",
     techStack: {
       frontend: "React",
       backend: "Client-only (public APIs)",
@@ -339,8 +323,6 @@ export const projectsData = [
       "Simple, accessible UI",
       "Rate caching to reduce API calls"
     ],
-    impact:
-      "Provided fast, dependable conversions with low latency and reduced API usage via caching.",
     techStack: {
       frontend: "React",
       backend: "Public Forex APIs",
@@ -379,8 +361,6 @@ export const projectsData = [
       "Push notifications for deals",
       "Merchant dashboard for submitting offers"
     ],
-    impact:
-      "Increased local merchant engagement and improved user discovery of nearby discounts.",
     techStack: {
       frontend: "Native mobile (Android/iOS) or hybrid",
       backend: "PHP (CodeIgniter)",

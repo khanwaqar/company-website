@@ -10,12 +10,12 @@ export default function ServicesPage() {
       icon: FaCode,
       title: "Custom Web Applications",
       description:
-        "We design and build fast, scalable web applications tailored to your business goals, ensuring a seamless user experience and maintainable code.",
+        "We work remotely with businesses in Pakistan and worldwide to plan and build business websites and e-commerce stores around their requirements. Scope and final price are agreed before work begins.",
       outcomes: [
-        "Launch-ready in 6–10 weeks",
+        "Scope and price agreed before work begins",
         "Clean, maintainable code",
-        "Full ownership & documentation",
-        "Ongoing support and optimization"
+        "Options for migration and team training",
+        "Maintenance can be discussed as part of scope"
       ],
       idealFor: "Startups, SMBs, and growing businesses",
       color: "from-orange-500 to-orange-600",
@@ -23,14 +23,14 @@ export default function ServicesPage() {
     },
     {
       icon: FaRocket,
-      title: "SaaS MVP Development",
+      title: "Custom Business Software",
       description:
-        "We help founders go from idea to paying users with a production-ready SaaS product built for scale, reliability, and flexibility.",
+        "We can build software around your business requirements, including POS, inventory, financial and operations systems.",
       outcomes: [
         "User authentication & dashboard",
-        "Payment integration (Stripe, Braintree)",
-        "Multi-tenant architecture ready",
-        "Analytics & monitoring setup"
+        "Integrations with relevant services",
+        "Migration planning where required",
+        "Team training can be included"
       ],
       idealFor: "Product-led startups and non-technical founders",
       color: "from-blue-500 to-blue-600",
@@ -74,7 +74,7 @@ export default function ServicesPage() {
       outcomes: [
         "Automated deployment pipelines",
         "Scalable cloud architecture",
-        "24/7 monitoring & alerting",
+        "Monitoring options, if included in scope",
         "Cost-optimized infrastructure"
       ],
       idealFor: "Businesses needing robust infrastructure and deployment automation",
@@ -139,10 +139,10 @@ export default function ServicesPage() {
   return (
     <div className="pt-20 pb-16 bg-gradient-to-b from-gray-50 to-white min-h-screen">
       <Helmet>
-        <title>IT Services – Web, Mobile & Cloud Solutions | NestCraft Solutions</title>
+        <title>Business Websites & Custom Software Services | Nestcraft Solutions</title>
         <meta
           name="description"
-          content="NestCraft Solutions provides comprehensive IT services including web apps, SaaS MVPs, mobile applications, cloud solutions, and dedicated development teams."
+          content="Nestcraft Solutions builds business websites, e-commerce stores and custom business software, with migration, integrations, training and maintenance discussed within project scope."
         />
         <link rel="canonical" href="https://www.nestcraftsol.com/services" />
       </Helmet>
@@ -175,7 +175,7 @@ export default function ServicesPage() {
             ENTERPRISE IT SOLUTIONS
           </div>
           <span className="text-gray-400">•</span>
-          <span className="text-blue-300">FIXED SCOPE PRICING</span>
+          <span className="text-blue-300">SCOPE AGREED BEFORE WORK</span>
         </motion.div>
 
         {/* Main Heading */}
@@ -205,10 +205,10 @@ export default function ServicesPage() {
           className="grid grid-cols-2 lg:grid-cols-4 gap-8 max-w-3xl mx-auto mb-12"
         >
           {[
-            { number: "15+", label: "Projects Delivered", icon: "🚀" },
-            { number: "98%", label: "Client Satisfaction", icon: "⭐" },
-            { number: "6-10", label: "Weeks to Launch", icon: "⚡" },
-            { number: "24/7", label: "Support", icon: "🛡️" }
+            { number: "Web", label: "Business websites", icon: "🌐" },
+            { number: "Shop", label: "E-commerce", icon: "🛍️" },
+            { number: "Custom", label: "Business software", icon: "⚙️" },
+            { number: "Scoped", label: "Before work begins", icon: "✓" }
           ].map((stat, index) => (
             <div key={index} className="text-center group">
               <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:border-orange-500/30 transition-all duration-300">
@@ -233,7 +233,7 @@ export default function ServicesPage() {
             whileTap={{ scale: 0.95 }}
             className="group bg-gradient-to-r from-orange-500 to-blue-500 text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-lg hover:shadow-orange-500/25 transition-all duration-300 flex items-center gap-3"
           >
-            <span>Start Your Project</span>
+             <span>Discuss your project</span>
             <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
             </svg>
@@ -449,7 +449,7 @@ export default function ServicesPage() {
         {/* CTA */}
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center">
           <div className="bg-gradient-to-r from-gray-900 to-blue-900 rounded-3xl p-12 text-white max-w-4xl mx-auto">
-            <h3 className="text-3xl md:text-4xl font-bold mb-4">Ready to Start Your Project?</h3>
+            <h3 className="text-3xl md:text-4xl font-bold mb-4">Ready to discuss your project?</h3>
             <p className="text-xl mb-8 opacity-90">Let's discuss your requirements and build something amazing together</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <motion.a
@@ -459,7 +459,7 @@ export default function ServicesPage() {
                 className="bg-gradient-to-r from-orange-500 to-blue-500 text-white px-8 py-4 rounded-xl font-semibold hover:shadow-lg hover:shadow-orange-500/25 transition-all duration-300 flex items-center justify-center space-x-2"
               >
                 <FiCalendar className="w-5 h-5" />
-                <span>Schedule Free Consultation</span>
+                <span>Request a quote</span>
               </motion.a>
               <motion.a
                 href="/work"

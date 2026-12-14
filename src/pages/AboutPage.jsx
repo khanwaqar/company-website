@@ -51,18 +51,13 @@ export default function AboutPage() {
     }
   ]
 
-  const stats = [
-    { number: "15+", label: "Projects Completed", icon: FaRocket },
-    { number: "12", label: "Years Experience", icon: FaAward },
-    { number: "100%", label: "Client Satisfaction", icon: FaChartLine },
-    { number: "50+", label: "Team Members", icon: FaUsers }
-  ]
+  const stats = []
 
   return (
     <div className="pt-20 pb-16 bg-gradient-to-b from-gray-50 to-white min-h-screen">
       <Helmet>
-        <title>About Us – NestCraft Solutions | Full-Service Development & IT Consultancy</title>
-        <meta name="description" content="NestCraft Solutions is a full-service web and app development company providing innovative digital solutions, IT consultancy, and offshore team management." />
+        <title>About Nestcraft Solutions – Business Websites & Software</title>
+        <meta name="description" content="Nestcraft Solutions (SMC-Private) Ltd. builds business websites, e-commerce stores and custom software around business requirements." />
         <link rel="canonical" href="https://nestcraftsol.com/about" />
       </Helmet>
 
@@ -109,8 +104,7 @@ export default function AboutPage() {
                 transition={{ delay: 0.4 }}
                 className="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto mb-12 leading-relaxed"
               >
-                We combine cutting-edge development, strategic IT consultancy, and dedicated team management 
-                to help businesses thrive in the digital landscape. Your success is our craft.
+              We build business websites, e-commerce stores and custom software around the requirements of each business. Projects can also include integrations, migration, team training and maintenance.
               </motion.p>
 
               {/* Quick Stats */}
@@ -152,12 +146,10 @@ export default function AboutPage() {
                 Who We Are
               </h2>
               <p className="text-lg text-gray-600 leading-relaxed">
-                NestCraft Solutions is a full-service web and app development company delivering modern, 
-                scalable, and user-centric products. We help businesses grow by turning ideas into reliable digital solutions.
+                Nestcraft Solutions (SMC-Private) Ltd. works with businesses on websites, e-commerce and custom software for business operations.
               </p>
               <p className="text-lg text-gray-600 leading-relaxed">
-                Beyond development, we sponsor and manage offshore IT departments for companies, providing access 
-                to skilled talent while ensuring operational efficiency, flexibility, and cost-effectiveness.
+                We discuss requirements first, then confirm project scope and price before work begins. Short and longer engagements are possible.
               </p>
               <div className="flex items-center gap-4 pt-4">
                 <div className="w-12 h-12 bg-gradient-to-r from-orange-500 to-blue-500 rounded-2xl flex items-center justify-center shadow-lg">
@@ -348,7 +340,7 @@ export default function AboutPage() {
                 className="bg-gradient-to-r from-orange-500 to-blue-500 text-white px-8 py-4 rounded-xl font-semibold hover:shadow-lg hover:shadow-orange-500/25 transition-all duration-300 flex items-center justify-center space-x-2 shadow-lg"
               >
                 <FaLightbulb className="w-5 h-5" />
-                <span>Start Your Project</span>
+                <span>Discuss your project</span>
               </motion.a>
               <motion.a
                 href="/services"

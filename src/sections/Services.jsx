@@ -153,18 +153,18 @@ export default function Services() {
         >
           <div className="bg-gradient-to-r from-orange-50 to-blue-50 rounded-2xl p-8 max-w-4xl mx-auto border border-orange-200">
             <h3 className="text-2xl font-bold text-gray-900 mb-4">
-              Ready to Start Your Project?
+              Ready to discuss your project?
             </h3>
             <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
               Let's discuss your requirements and create a custom solution tailored to your business needs.
             </p>
             <motion.a
-              href="#contact"
+              href="/contact"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="inline-block bg-gradient-to-r from-orange-500 to-blue-500 text-white px-8 py-3 rounded-lg font-semibold hover:shadow-lg transition-shadow duration-200 shadow-md"
             >
-              Get Free Consultation
+              Request a quote
             </motion.a>
           </div>
         </motion.div>
