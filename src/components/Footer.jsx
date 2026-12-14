@@ -14,7 +14,7 @@ export default function Footer() {
     { icon: FaTwitter, href: "https://x.com/NestCraftSol", label: "Twitter" },
     { icon: FaFacebook, href: "https://facebook.com/nestcraftsol", label: "Facebook" },
     { icon: FaInstagram, href: "https://www.instagram.com/nestcraftsol/", label: "Instagram" },
-    { icon: FaEnvelope, href: "mailto:info@nestcraftsol.com", label: "Email" }
+    { icon: FaEnvelope, href: "mailto:nestcraftsol@gmail.com", label: "Email" }
   ]
 
   const quickLinks = [
@@ -51,7 +51,7 @@ export default function Footer() {
               transition={{ duration: 0.5, delay: 0.1 }}
               className="text-neutral-400 max-w-md"
             >
-              NestCraft Solutions builds innovative web & app solutions, sponsors offshore IT teams, and helps businesses scale with technology.
+              Nestcraft Solutions builds business websites, e-commerce stores and custom software shaped around business requirements.
             </motion.p>
 
             <motion.div
@@ -140,8 +140,8 @@ export default function Footer() {
               className="space-y-3 text-neutral-400"
             >
               <p>
-                <a href="mailto:info@nestcraftsol.com" className="hover:text-orange-400 transition-colors duration-200">
-                  info@nestcraftsol.com
+                <a href="mailto:nestcraftsol@gmail.com" className="hover:text-orange-400 transition-colors duration-200">
+                  nestcraftsol@gmail.com
                 </a>
               </p>
               <p>
@@ -149,7 +149,6 @@ export default function Footer() {
                   <FaPhone /> +92 (346) 590-9523
                 </a>
               </p>
-              <p>Available 24/7 for emergencies</p>
               <motion.a
                 href={whatsappLink}
                 target="_blank"

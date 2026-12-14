@@ -55,7 +55,7 @@ export default function Navbar() {
               className="bg-gradient-to-r from-orange-500 to-blue-500 text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all duration-200 shadow-md"
               onClick={handleLinkClick}
             >
-              Get Started
+              Discuss your project
             </motion.a>
           </div>
 
@@ -64,6 +64,9 @@ export default function Navbar() {
             <motion.button
               whileTap={{ scale: 0.95 }}
               onClick={() => setIsOpen(!isOpen)}
+              aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isOpen}
+              aria-controls="mobile-navigation"
               className="text-neutral-700 hover:text-orange-600 transition-colors duration-200 p-2"
             >
               {isOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
@@ -73,6 +76,7 @@ export default function Navbar() {
 
         {/* Mobile Menu */}
         <motion.div
+          id="mobile-navigation"
           initial={false}
           animate={{ height: isOpen ? 'auto' : 0, opacity: isOpen ? 1 : 0 }}
           transition={{ duration: 0.3 }}
@@ -95,7 +99,7 @@ export default function Navbar() {
               className="block bg-gradient-to-r from-orange-500 to-blue-500 text-white px-4 py-3 rounded-lg font-semibold text-center mx-4 hover:shadow-lg transition-all duration-200"
               onClick={handleLinkClick}
             >
-              Get Started
+              Discuss your project
             </a>
           </div>
         </motion.div>

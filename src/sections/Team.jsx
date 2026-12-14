@@ -8,21 +8,16 @@ export default function Team() {
   const founder = {
     name: "M. Waqar Irshad",
     role: "Founder & Full-Stack Developer",
-    bio: "With 8+ years of experience in full-stack development, I specialize in building scalable web applications and SaaS products. Passionate about clean code, modern architecture, and delivering exceptional user experiences.",
+    bio: "Nestcraft Solutions works with businesses to plan and build websites and custom software around their requirements.",
     image: "/assets/profile/profile.jpeg",
     social: {
       linkedin: "https://linkedin.com/in/waqarirshadkhan",
       github: "https://github.com/khanwaqar",
       twitter: "https://twitter.com/khanwaqar278",
-      email: "waqar@nestcraftsol.com"
+      email: "nestcraftsol@gmail.com"
     },
     skills: ["React/Next.js", "Node.js", "TypeScript", "PostgreSQL", "AWS", "Docker"],
-    achievements: [
-      "50+ Successful Projects",
-      "8+ Years Experience",
-      "Full-Stack Specialization",
-      "Client Satisfaction 100%"
-    ]
+      achievements: ["Business websites", "Custom business software", "Integrations and migration", "Team training and maintenance"]
   }
 
   // Specialized areas
@@ -326,7 +321,7 @@ export default function Team() {
             whileTap={{ scale: 0.95 }}
             className="inline-block bg-gradient-to-r from-orange-500 to-blue-500 text-white px-8 py-3 rounded-lg font-semibold hover:shadow-lg transition-shadow duration-200 shadow-md"
           >
-            Start a Conversation
+            Discuss your project
           </motion.a>
         </motion.div>
       </div>

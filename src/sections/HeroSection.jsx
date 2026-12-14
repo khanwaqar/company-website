@@ -122,7 +122,7 @@ export default function Hero() {
                 whileTap={{ scale: 0.95 }}
                 className="bg-gradient-to-r from-orange-500 to-blue-500 text-white px-8 py-4 rounded-lg font-semibold hover:shadow-2xl transition-all duration-200 flex items-center space-x-2 group shadow-lg"
               >
-                <span>Start Your Project</span>
+                <span>Discuss your project</span>
                 <FaArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
               </motion.a>
               
@@ -145,9 +145,9 @@ export default function Hero() {
               className="flex items-center justify-center lg:justify-start space-x-8 mt-12"
             >
               {[
-                { number: '50+', label: 'Projects Done' },
+                { number: 'Web & software', label: 'For businesses' },
                 { number: '8+', label: 'Years Experience' },
-                { number: '100%', label: 'Client Satisfaction' }
+                { number: 'Worldwide', label: 'Remote collaboration' }
               ].map((stat, index) => (
                 <div key={index} className="text-center">
                   <div className="text-2xl font-bold text-white">{stat.number}</div>

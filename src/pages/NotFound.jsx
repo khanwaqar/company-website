@@ -107,9 +107,9 @@ export default function NotFound() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {[
                 { name: 'Home', path: '/', icon: FaHome },
-                { name: 'Services', path: '#services', icon: FaSearch },
-                { name: 'Portfolio', path: '#portfolio', icon: FaRocket },
-                { name: 'Careers', path: '/careers', icon: FaEnvelope }
+                { name: 'Services', path: '/services', icon: FaSearch },
+                { name: 'Portfolio', path: '/work', icon: FaRocket },
+                { name: 'Contact', path: '/contact', icon: FaEnvelope }
               ].map((page, index) => (
                 <motion.div
                   key={page.name}
@@ -142,10 +142,10 @@ export default function NotFound() {
               Still lost? We're here to help!
             </p>
             <a
-              href="mailto:hello@nestcraftsol.com"
+              href="mailto:nestcraftsol@gmail.com"
               className="text-orange-600 hover:text-orange-700 font-semibold transition-colors duration-200"
             >
-              waqar@nestcraftsol.com
+              nestcraftsol@gmail.com
             </a>
           </motion.div>
         </motion.div>

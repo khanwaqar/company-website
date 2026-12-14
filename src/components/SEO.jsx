@@ -74,7 +74,7 @@ export default function SEO({
                 "@type": "ContactPoint",
                 telephone: "+92-346-590-9523",
                 contactType: "customer service",
-                email: "info@nestcraftsol.com",
+                email: "nestcraftsol@gmail.com",
                 availableLanguage: "en",
               },
               sameAs: [
