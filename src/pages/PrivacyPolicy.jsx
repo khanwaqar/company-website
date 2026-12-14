@@ -29,7 +29,7 @@ This website may use third-party analytics and contact services that process tec
     {
       icon: FaUserLock,
       title: "Data Protection & Security",
-      content: `Information submitted through the contact form is sent using EmailJS. Please do not include passwords, payment-card details, or other sensitive information in a website inquiry. Internet transmission and third-party services have risks; contact us if you have questions about handling project information.`
+      content: `Contact form submissions are sent to FormSubmit for delivery to Nestcraft Solutions. FormSubmit states that unconfirmed submissions may be held in its archive for up to 30 days. Please do not include passwords, payment-card details, or other sensitive information in a website inquiry. Internet transmission and third-party services have risks; contact us if you have questions about handling project information.`
     },
     {
       icon: FaClock,
@@ -148,9 +148,7 @@ To make a privacy request, contact nestcraftsol@gmail.com`
           >
             <h3 className="text-lg font-bold text-gray-900 mb-3">Third-Party Services</h3>
             <p className="text-gray-600 text-sm leading-relaxed">
-              We use trusted third-party services like email providers, payment processors, 
-              and analytics tools. These services have their own privacy policies, and we 
-              ensure they meet our security standards.
+              We use FormSubmit to deliver contact form submissions and analytics tools to measure website usage. These services process information under their own privacy policies.
             </p>
           </motion.div>
 

@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { FaPaperPlane, FaCheck, FaCalendarAlt, FaPhone, FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa'
 import { TechBackgrounds, applyBackground } from '../components/Backgrounds'
-import emailjs from 'emailjs-com' // ✅ Added
+import submitContactForm from '../lib/contactSubmission'
 
 export default function Contact() {
   const [formState, setFormState] = useState({
@@ -16,6 +16,7 @@ export default function Contact() {
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSent, setIsSent] = useState(false)
+  const [submissionError, setSubmissionError] = useState(false)
 
   const handleChange = (e) => {
     setFormState({
@@ -27,29 +28,13 @@ export default function Contact() {
   const handleSubmit = async (e) => {
   e.preventDefault();
   setIsSubmitting(true);
+  setSubmissionError(false);
 
   try {
-    // Send email via EmailJS
-    await emailjs.send(
-      "service_iuewnbw", // replace with your EmailJS service ID
-      "template_vdke3x9", // replace with your EmailJS template ID
-      {
-        from_name: formState.name,
-        from_email: formState.email,
-        company: formState.company,
-        budget: formState.budget,
-        timeline:formState.timeline,
-        message: formState.message,
-        to_email: "nestcraftsol@gmail.com"
-      },
-      "FlOMs0JeqSENbu96V" // replace with your EmailJS public key
-    );
-
-    console.log("Form submitted:", formState);
+    await submitContactForm(formState);
     setIsSent(true);
   } catch (error) {
-    console.error("EmailJS Error:", error);
-    alert("Failed to send message. Please try again later.");
+    setSubmissionError(true);
   } finally {
     setIsSubmitting(false);
   }
@@ -180,6 +165,7 @@ export default function Contact() {
           >
             {!isSent ? (
               <form onSubmit={handleSubmit} className="space-y-6 bg-white/80 backdrop-blur-sm rounded-2xl p-8 border border-neutral-200/50 shadow-sm">
+                {submissionError && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">We couldn’t submit your message. Please email <a className="font-semibold underline" href="mailto:nestcraftsol@gmail.com">nestcraftsol@gmail.com</a> directly.</p>}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label htmlFor="name" className="block text-sm font-medium text-neutral-700 mb-2">
