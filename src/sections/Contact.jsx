@@ -3,7 +3,6 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { FaPaperPlane, FaCheck, FaCalendarAlt, FaPhone, FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa'
 import { TechBackgrounds, applyBackground } from '../components/Backgrounds'
-import submitContactForm from '../lib/contactSubmission'
 
 export default function Contact() {
   const [formState, setFormState] = useState({
@@ -14,9 +13,7 @@ export default function Contact() {
     timeline: '',
     message: ''
   })
-  const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSent, setIsSent] = useState(false)
-  const [submissionError, setSubmissionError] = useState(false)
 
   const handleChange = (e) => {
     setFormState({
@@ -24,22 +21,6 @@ export default function Contact() {
       [e.target.name]: e.target.value
     })
   }
-
-  const handleSubmit = async (e) => {
-  e.preventDefault();
-  setIsSubmitting(true);
-  setSubmissionError(false);
-
-  try {
-    await submitContactForm(formState);
-    setIsSent(true);
-  } catch (error) {
-    setSubmissionError(true);
-  } finally {
-    setIsSubmitting(false);
-  }
-};
-
 
   const consultationTimes = [
     '15-min Quick Call',
@@ -164,8 +145,12 @@ export default function Contact() {
             transition={{ duration: 0.6 }}
           >
             {!isSent ? (
-              <form onSubmit={handleSubmit} className="space-y-6 bg-white/80 backdrop-blur-sm rounded-2xl p-8 border border-neutral-200/50 shadow-sm">
-                {submissionError && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">We couldn’t submit your message. Please email <a className="font-semibold underline" href="mailto:nestcraftsol@gmail.com">nestcraftsol@gmail.com</a> directly.</p>}
+              <form action="https://formsubmit.co/nestcraftsol@gmail.com" method="POST" className="space-y-6 bg-white/80 backdrop-blur-sm rounded-2xl p-8 border border-neutral-200/50 shadow-sm">
+                <input type="hidden" name="_subject" value="New Nestcraft website enquiry" />
+                <input type="hidden" name="_replyto" value={formState.email} />
+                <input type="hidden" name="_template" value="table" />
+                <input type="hidden" name="_next" value="https://www.nestcraftsol.com/contact?submitted=1" />
+                <input type="hidden" name="_url" value="https://www.nestcraftsol.com/contact" />
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label htmlFor="name" className="block text-sm font-medium text-neutral-700 mb-2">
@@ -271,22 +256,12 @@ export default function Contact() {
 
                 <motion.button
                   type="submit"
-                  disabled={isSubmitting}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="w-full bg-gradient-to-r from-orange-500 to-blue-500 text-white py-4 px-6 rounded-lg font-semibold hover:shadow-lg transition-shadow duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-3 shadow-md"
+                  className="w-full bg-gradient-to-r from-orange-500 to-blue-500 text-white py-4 px-6 rounded-lg font-semibold hover:shadow-lg transition-shadow duration-200 flex items-center justify-center space-x-3 shadow-md"
                 >
-                  {isSubmitting ? (
-                    <>
-                      <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                      <span>Sending...</span>
-                    </>
-                  ) : (
-                    <>
-                      <FaPaperPlane className="w-5 h-5" />
-                      <span>Send Message</span>
-                    </>
-                  )}
+                  <FaPaperPlane className="w-5 h-5" />
+                  <span>Send Message</span>
                 </motion.button>
               </form>
             ) : (

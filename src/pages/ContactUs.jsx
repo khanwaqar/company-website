@@ -4,7 +4,6 @@ import { motion } from 'framer-motion'
 import { FaPaperPlane, FaCheck, FaCalendarAlt, FaEnvelope, FaRocket, FaUsers, FaLightbulb, FaPhone, FaMapMarkerAlt } from 'react-icons/fa'
 import { FiMessageSquare, FiUser, FiMail, FiDollarSign, FiClock, FiArrowRight } from 'react-icons/fi'
 import { Helmet } from 'react-helmet-async'
-import submitContactForm from '../lib/contactSubmission'
 
 export default function ContactPage() {
   const [formState, setFormState] = useState({
@@ -15,9 +14,7 @@ export default function ContactPage() {
     message: '',
     interestedInOffshoreTeam: false
   })
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [isSent, setIsSent] = useState(false)
-  const [submissionError, setSubmissionError] = useState(false)
+  const [isSent, setIsSent] = useState(() => new URLSearchParams(window.location.search).get('submitted') === '1')
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target
@@ -27,23 +24,12 @@ export default function ContactPage() {
     })
   }
 
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-    setSubmissionError(false)
-    try {
-      await submitContactForm(formState)
-      setIsSent(true)
-      if (window.gtag) {
-        window.gtag('event', 'form_submit', {
-          event_category: 'lead',
-          event_label: 'contact_form',
-        });
-      }
-    } catch (error) {
-      setSubmissionError(true)
-    } finally {
-      setIsSubmitting(false)
+  const handleSubmit = () => {
+    if (window.gtag) {
+      window.gtag('event', 'form_submit', {
+        event_category: 'lead',
+        event_label: 'contact_form',
+      });
     }
   }
 
@@ -248,9 +234,16 @@ export default function ContactPage() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 onSubmit={handleSubmit}
+                action="https://formsubmit.co/nestcraftsol@gmail.com"
+                method="POST"
                 className="bg-white rounded-3xl p-8 border border-gray-200 shadow-lg hover:shadow-xl transition-all duration-300"
               >
-                {submissionError && <p role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">We couldn’t submit your message. Please email <a className="font-semibold underline" href="mailto:nestcraftsol@gmail.com">nestcraftsol@gmail.com</a> directly.</p>}
+                <input type="hidden" name="_subject" value="New Nestcraft website enquiry" />
+                <input type="hidden" name="_replyto" value={formState.email} />
+                <input type="hidden" name="_template" value="table" />
+                <input type="hidden" name="_next" value="https://www.nestcraftsol.com/contact?submitted=1" />
+                <input type="hidden" name="_url" value="https://www.nestcraftsol.com/contact" />
+                <input type="hidden" name="additional_support" value={formState.interestedInOffshoreTeam ? 'Migration or team training requested' : 'No additional support selected'} />
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-3 flex items-center">
@@ -355,23 +348,13 @@ export default function ContactPage() {
 
                 <motion.button
                   type="submit"
-                  disabled={isSubmitting}
                   whileHover={{ scale: 1.02, y: -2 }}
                   whileTap={{ scale: 0.98 }}
-                  className="w-full bg-gradient-to-r from-orange-500 to-blue-500 text-white py-4 rounded-xl font-semibold hover:shadow-xl hover:shadow-orange-500/25 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2 shadow-lg"
+                  className="w-full bg-gradient-to-r from-orange-500 to-blue-500 text-white py-4 rounded-xl font-semibold hover:shadow-xl hover:shadow-orange-500/25 transition-all duration-300 flex items-center justify-center space-x-2 shadow-lg"
                 >
-                  {isSubmitting ? (
-                    <>
-                      <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                      <span>Sending...</span>
-                    </>
-                  ) : (
-                    <>
-                      <FaPaperPlane className="w-5 h-5" />
-                      <span>Request a quote</span>
-                      <FiArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </>
-                  )}
+                  <FaPaperPlane className="w-5 h-5" />
+                  <span>Request a quote</span>
+                  <FiArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </motion.button>
 
                 <p className="text-center text-sm text-gray-500 mt-4">
@@ -389,11 +372,15 @@ export default function ContactPage() {
                 </div>
                 <h3 className="text-3xl font-bold text-gray-900 mb-4">Message Sent Successfully!</h3>
                 <p className="text-lg text-gray-600 mb-6 leading-relaxed">
-                  Thank you, <strong>{formState.name}</strong>. We’ve received your message and will review your requirements.
+                  Thank you. Your message was submitted. We’ll review your requirements and reply to the email address you provided.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <motion.button
-                    onClick={() => setIsSent(false)}
+                    onClick={() => {
+                      setIsSent(false)
+                      window.history.replaceState({}, '', '/contact')
+                      setFormState({ name: '', email: '', budget: '', timeline: '', message: '', interestedInOffshoreTeam: false })
+                    }}
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     className="bg-gradient-to-r from-orange-500 to-blue-500 text-white px-8 py-3 rounded-xl font-semibold hover:shadow-lg transition-all duration-300"
