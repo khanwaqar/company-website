@@ -234,7 +234,7 @@ export default function ContactPage() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 onSubmit={handleSubmit}
-                action="https://formsubmit.co/nestcraftsol@gmail.com"
+                action="https://formsubmit.co/d9e1fa237cdac998e5a83b7964251e33"
                 method="POST"
                 className="bg-white rounded-3xl p-8 border border-gray-200 shadow-lg hover:shadow-xl transition-all duration-300"
               >
