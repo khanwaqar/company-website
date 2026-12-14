@@ -14,7 +14,7 @@ export default function Team() {
       linkedin: "https://linkedin.com/in/waqarirshadkhan",
       github: "https://github.com/khanwaqar",
       twitter: "https://twitter.com/khanwaqar278",
-      email: "waqar@nestcraftsol.com"
+      email: "nestcraftsol@gmail.com"
     },
     skills: ["React/Next.js", "Node.js", "TypeScript", "PostgreSQL", "AWS", "Docker"],
     achievements: [

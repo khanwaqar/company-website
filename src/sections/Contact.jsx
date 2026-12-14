@@ -40,7 +40,7 @@ export default function Contact() {
         budget: formState.budget,
         timeline:formState.timeline,
         message: formState.message,
-        to_email: "waqar@nestcraftsol.com"
+        to_email: "nestcraftsol@gmail.com"
       },
       "FlOMs0JeqSENbu96V" // replace with your EmailJS public key
     );
@@ -131,8 +131,8 @@ export default function Contact() {
                 </div>
                 <div>
                   <h4 className="font-semibold text-neutral-900">Email</h4>
-                  <a href="mailto:hello@nestcraft.com" className="text-neutral-600 hover:text-orange-600 transition-colors">
-                    waqar@nestcraftsol.com
+                  <a href="mailto:nestcraftsol@gmail.com" className="text-neutral-600 hover:text-orange-600 transition-colors">
+                    nestcraftsol@gmail.com
                   </a>
                 </div>
               </div>

@@ -61,7 +61,7 @@ You can request deletion of your data at any time, subject to legal requirements
 • Data portability
 • Withdraw consent at any time
 
-To exercise these rights, contact us at privacy@nestcraftsol.com`
+To exercise these rights, contact us at nestcraftsol@gmail.com`
     }
   ]
 
@@ -201,7 +201,7 @@ To exercise these rights, contact us at privacy@nestcraftsol.com`
             We're here to help you understand our privacy practices.
           </p>
           <div className="space-y-2 text-sm">
-            <p>📧 Email: info@nestcraftsol.com</p>
+            <p>📧 Email: nestcraftsol@gmail.com</p>
             <p>🌐 Website: nestcraftsol.com</p>
             <p>📍 Based: Remote (Serving clients worldwide)</p>
           </div>

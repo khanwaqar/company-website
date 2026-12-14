@@ -40,7 +40,7 @@ export default function ContactPage() {
           timeline: formState.timeline,
           message: formState.message,
           offshore_team_interest: formState.interestedInOffshoreTeam ? "Yes" : "No",
-          to_email: "waqar@nestcraftsol.com"
+          to_email: "nestcraftsol@gmail.com"
         },
         "FlOMs0JeqSENbu96V"
       )
@@ -63,8 +63,8 @@ export default function ContactPage() {
     {
       icon: FaEnvelope,
       title: "Email Directly",
-      description: "waqar@nestcraftsol.com",
-      action: "mailto:waqar@nestcraftsol.com",
+      description: "nestcraftsol@gmail.com",
+      action: "mailto:nestcraftsol@gmail.com",
       color: "from-orange-500 to-orange-600"
     },
     {
@@ -228,7 +228,7 @@ export default function ContactPage() {
               </h3>
               <div className="space-y-3 text-sm text-gray-600">
                 <p>📍 Serving clients worldwide</p>
-                <p>📧 waqar@nestcraftsol.com</p>
+                <p>📧 nestcraftsol@gmail.com</p>
                 <p>🕒 Mon - Fri: 9AM - 6PM</p>
               </div>
             </motion.div>

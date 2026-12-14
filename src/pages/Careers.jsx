@@ -240,7 +240,7 @@ export default function Careers() {
                     </div>
                   </div>
                   <motion.a
-                    href={`mailto:careers@nestcraftsol.com?subject=Application: ${position.title}`}
+                    href={`mailto:nestcraftsol@gmail.com?subject=Application: ${position.title}`}
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     className="mt-4 lg:mt-0 bg-gradient-to-r from-orange-500 to-blue-500 text-white px-6 py-2 rounded-lg font-semibold hover:shadow-lg transition-shadow duration-200 inline-block"
@@ -281,7 +281,7 @@ export default function Careers() {
               great software. Even if you don't see an exact match, we'd love to hear from you.
             </p>
             <motion.a
-              href="mailto:careers@nestcraftsol.com"
+              href="mailto:nestcraftsol@gmail.com"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="inline-block bg-gradient-to-r from-orange-500 to-blue-500 text-white px-8 py-3 rounded-lg font-semibold hover:shadow-lg transition-shadow duration-200"

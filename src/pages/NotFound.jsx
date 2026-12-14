@@ -142,10 +142,10 @@ export default function NotFound() {
               Still lost? We're here to help!
             </p>
             <a
-              href="mailto:hello@nestcraftsol.com"
+              href="mailto:nestcraftsol@gmail.com"
               className="text-orange-600 hover:text-orange-700 font-semibold transition-colors duration-200"
             >
-              waqar@nestcraftsol.com
+              nestcraftsol@gmail.com
             </a>
           </motion.div>
         </motion.div>

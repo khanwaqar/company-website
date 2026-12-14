@@ -181,7 +181,7 @@ export default function CareerFAQ() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <motion.a
-                href="mailto:careers@nestcraftsol.com"
+                href="mailto:nestcraftsol@gmail.com"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className="inline-block bg-white text-orange-600 px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-shadow duration-200"

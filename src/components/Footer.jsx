@@ -14,7 +14,7 @@ export default function Footer() {
     { icon: FaTwitter, href: "https://x.com/NestCraftSol", label: "Twitter" },
     { icon: FaFacebook, href: "https://facebook.com/nestcraftsol", label: "Facebook" },
     { icon: FaInstagram, href: "https://www.instagram.com/nestcraftsol/", label: "Instagram" },
-    { icon: FaEnvelope, href: "mailto:info@nestcraftsol.com", label: "Email" }
+    { icon: FaEnvelope, href: "mailto:nestcraftsol@gmail.com", label: "Email" }
   ]
 
   const quickLinks = [
@@ -140,8 +140,8 @@ export default function Footer() {
               className="space-y-3 text-neutral-400"
             >
               <p>
-                <a href="mailto:info@nestcraftsol.com" className="hover:text-orange-400 transition-colors duration-200">
-                  info@nestcraftsol.com
+                <a href="mailto:nestcraftsol@gmail.com" className="hover:text-orange-400 transition-colors duration-200">
+                  nestcraftsol@gmail.com
                 </a>
               </p>
               <p>

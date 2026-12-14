@@ -101,7 +101,7 @@ function Layout() {
                   "@type": "ContactPoint",
                   "telephone": "+92-307-581-7379",
                   "contactType": "customer service",
-                  "email": "waqar@nestcraftsol.com",
+                  "email": "nestcraftsol@gmail.com",
                   "availableLanguage": "en"
                 },
                 "sameAs": [

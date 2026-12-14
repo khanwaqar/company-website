@@ -466,7 +466,7 @@ export default function Home() {
             viewport={{ once: true }}
             className="text-gray-400"
           >
-            <p className="mb-2">📧 info@nestcraftsol.com</p>
+            <p className="mb-2">📧 nestcraftsol@gmail.com</p>
             <p className="mb-2">📞 +92 (346) 5909523</p>
             <p>📍 Serving clients worldwide</p>
           </motion.div>
