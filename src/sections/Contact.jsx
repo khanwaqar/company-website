@@ -145,7 +145,7 @@ export default function Contact() {
             transition={{ duration: 0.6 }}
           >
             {!isSent ? (
-              <form action="https://formsubmit.co/nestcraftsol@gmail.com" method="POST" className="space-y-6 bg-white/80 backdrop-blur-sm rounded-2xl p-8 border border-neutral-200/50 shadow-sm">
+              <form action="https://formsubmit.co/d9e1fa237cdac998e5a83b7964251e33" method="POST" className="space-y-6 bg-white/80 backdrop-blur-sm rounded-2xl p-8 border border-neutral-200/50 shadow-sm">
                 <input type="hidden" name="_subject" value="New Nestcraft website enquiry" />
                 <input type="hidden" name="_replyto" value={formState.email} />
                 <input type="hidden" name="_template" value="table" />
