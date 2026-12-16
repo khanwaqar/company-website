@@ -27,6 +27,8 @@ export default function WorkPage() {
       overview: 'A fictional restaurant one-page website concept with sample menu and demo-only prices, story, gallery, sample opening hours and an illustrative location. No restaurant reservations or enquiries are collected.',
       features: ['Responsive one-page layout', 'Menu, story and gallery sections', 'Clearly marked fictional address, contact details and prices'],
       techStack: { frontend: 'Static HTML, CSS' },
+      image: '/assets/images/cedar-stone-restaurant-demo.jpg',
+      imageAlt: 'Screenshot of the Cedar & Stone fictional restaurant website concept',
       demo: 'https://restaurant-demo.nestcraftsol.com',
     },
     {
@@ -36,6 +38,8 @@ export default function WorkPage() {
       overview: 'A public cashier-role sandbox using an isolated SQLite database with fictional sample products, inventory, customers, vendors and transactions. Demo data is reset daily; this is not a production installation.',
       features: ['Browse seeded products and inventory', 'Explore sample customers, vendors and transactions', 'Create demo sales in an isolated sandbox'],
       techStack: { frontend: 'React', backend: 'Express / Node.js', database: 'SQLite' },
+      image: '/assets/images/pos-inventory-demo.jpg',
+      imageAlt: 'Screenshot of the interactive POS demo dashboard with fictional sample data',
       demo: 'https://pos-demo.nestcraftsol.com',
     },
   ]
@@ -56,7 +60,7 @@ export default function WorkPage() {
         {projects.map((project) => {
           const stack = Object.values(project.techStack || {}).join(', ') || project.tags?.join(', ')
           return <article key={project.id} className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-            {project.image && <img src={project.image} alt={`${project.projectName} preview`} loading="lazy" className="h-48 w-full bg-gray-100 object-cover" />}
+            {project.image && <img src={project.image} alt={project.imageAlt || `${project.projectName} preview`} loading="lazy" className="h-48 w-full bg-gray-100 object-cover" />}
             <div className="p-6">
               <span className="mb-3 inline-block rounded-full bg-orange-100 px-3 py-1 text-sm font-semibold text-orange-800">{project.status || 'Demo / in-house project'}</span>
               <h2 className="mb-2 text-xl font-bold text-gray-900">{project.projectName}</h2>
