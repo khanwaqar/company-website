@@ -1,10 +1,10 @@
 // pages/ContactPage.jsx
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { FaPaperPlane, FaCheck, FaCalendarAlt, FaEnvelope, FaRocket, FaUsers, FaLightbulb, FaPhone, FaMapMarkerAlt } from 'react-icons/fa'
+import { FaPaperPlane, FaCalendarAlt, FaEnvelope, FaRocket, FaUsers, FaLightbulb, FaPhone, FaMapMarkerAlt } from 'react-icons/fa'
 import { FiMessageSquare, FiUser, FiMail, FiDollarSign, FiClock, FiArrowRight } from 'react-icons/fi'
-import emailjs from 'emailjs-com'
 import { Helmet } from 'react-helmet-async'
+import { emailDraftUrl, formatContactDraft, whatsappDraftUrl } from '../lib/contactDraft'
 
 export default function ContactPage() {
   const [formState, setFormState] = useState({
@@ -15,8 +15,7 @@ export default function ContactPage() {
     message: '',
     interestedInOffshoreTeam: false
   })
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [isSent, setIsSent] = useState(false)
+  const [contactDraft, setContactDraft] = useState('')
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target
@@ -26,36 +25,14 @@ export default function ContactPage() {
     })
   }
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault()
-    setIsSubmitting(true)
-    try {
-      await emailjs.send(
-        "service_iuewnbw",
-        "template_vdke3x9",
-        {
-          from_name: formState.name,
-          from_email: formState.email,
-          budget: formState.budget,
-          timeline: formState.timeline,
-          message: formState.message,
-          offshore_team_interest: formState.interestedInOffshoreTeam ? "Yes" : "No",
-          to_email: "nestcraftsol@gmail.com"
-        },
-        "FlOMs0JeqSENbu96V"
-      )
-      setIsSent(true)
-      if (window.gtag) {
-        window.gtag('event', 'form_submit', {
-          event_category: 'lead',
-          event_label: 'contact_form',
-        });
-      }
-    } catch (error) {
-      console.error("EmailJS Error:", error)
-      alert("Failed to send. Please try again or email me directly.")
-    } finally {
-      setIsSubmitting(false)
+    setContactDraft(formatContactDraft(formState))
+    if (window.gtag) {
+      window.gtag('event', 'form_submit', {
+        event_category: 'lead',
+        event_label: 'contact_draft_created',
+      });
     }
   }
 
@@ -69,9 +46,9 @@ export default function ContactPage() {
     },
     {
       icon: FaCalendarAlt,
-      title: "Book a Call",
-      description: "15-min free consultation",
-      action: "https://calendly.com/waqar-nestcraftsol/30min",
+      title: "Call or WhatsApp",
+      description: "+92 346 5909523",
+      action: "tel:+923465909523",
       color: "from-blue-500 to-blue-600"
     },
     {
@@ -86,8 +63,8 @@ export default function ContactPage() {
   return (
     <div className="pt-20 pb-16 bg-gradient-to-b from-gray-50 to-white min-h-screen">
       <Helmet>
-        <title>Contact – NestCraft Solutions | Web & App Development</title>
-        <meta name="description" content="Contact NestCraft Solutions for full-stack web/app development, IT consultancy, and offshore team management. Get a free project plan and timeline." />
+        <title>Discuss Your Project – Nestcraft Solutions</title>
+        <meta name="description" content="Discuss a website, e-commerce or custom business software project with Nestcraft Solutions. We work remotely with businesses in Pakistan and worldwide." />
         <link rel="canonical" href="https://nestcraftsol.com/contact" />
       </Helmet>
 
@@ -114,7 +91,7 @@ export default function ContactPage() {
               >
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-                  FREE PROJECT PLAN • 24H RESPONSE
+          REMOTE PROJECTS: PAKISTAN & WORLDWIDE
                 </div>
               </motion.div>
 
@@ -123,7 +100,7 @@ export default function ContactPage() {
                 Let's Build Your
                 <br />
                 <span className="bg-gradient-to-r from-orange-400 via-orange-300 to-blue-400 bg-clip-text text-transparent">
-                  Digital Solution
+                  Website or Business Software
                 </span>
               </h1>
 
@@ -134,8 +111,7 @@ export default function ContactPage() {
                 transition={{ delay: 0.4 }}
                 className="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto mb-12 leading-relaxed"
               >
-                Share your vision and I'll provide a detailed plan, timeline, and budget for web or app development, 
-                IT consultancy, or offshore team management. Let's create something amazing together.
+                Tell us about the business website, e-commerce store or custom software you need. We confirm scope and final price before work begins.
               </motion.p>
 
               {/* Quick Stats */}
@@ -143,17 +119,16 @@ export default function ContactPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.6 }}
-                className="grid grid-cols-3 gap-6 max-w-2xl mx-auto mb-12"
+                className="mx-auto mb-12 grid w-full max-w-md grid-cols-1 gap-3 min-[520px]:grid-cols-2 sm:gap-4"
               >
                 {[
-                  { number: "24h", label: "Response Time" },
-                  { number: "100%", label: "Free Consultation" },
-                  { number: "15+", label: "Projects Delivered" }
+                  { number: "Pakistan", label: "Remote collaboration" },
+                  { number: "Worldwide", label: "Remote collaboration" }
                 ].map((stat, i) => (
-                  <div key={i} className="text-center">
-                    <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
-                      <div className="text-2xl md:text-3xl font-bold text-white mb-1">{stat.number}</div>
-                      <div className="text-sm text-gray-300">{stat.label}</div>
+                  <div key={i} className="min-w-0 text-center">
+                    <div className="rounded-2xl border border-white/10 bg-white/5 p-3 backdrop-blur-sm sm:p-4">
+                      <div className="mb-1 text-xl font-bold text-white sm:text-2xl">{stat.number}</div>
+                      <div className="text-xs text-gray-300 sm:text-sm">{stat.label}</div>
                     </div>
                   </div>
                 ))}
@@ -175,7 +150,7 @@ export default function ContactPage() {
             >
               <h2 className="text-3xl font-bold text-gray-900">Get in Touch</h2>
               <p className="text-lg text-gray-600 leading-relaxed">
-                I respond to all inquiries within 24 hours. Let's discuss your project or offshore IT team setup.
+                Contact Nestcraft Solutions to discuss a website, e-commerce store or custom business software project.
               </p>
             </motion.div>
 
@@ -227,9 +202,9 @@ export default function ContactPage() {
                 NestCraft Solutions
               </h3>
               <div className="space-y-3 text-sm text-gray-600">
-                <p>📍 Serving clients worldwide</p>
+                <p>🌐 Working remotely with businesses in Pakistan and worldwide</p>
                 <p>📧 nestcraftsol@gmail.com</p>
-                <p>🕒 Mon - Fri: 9AM - 6PM</p>
+                <p>📞 +92 346 5909523</p>
               </div>
             </motion.div>
 
@@ -245,9 +220,9 @@ export default function ContactPage() {
                   <FaUsers className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-white mb-2">Offshore IT Teams</h3>
+                  <h3 className="font-bold text-white mb-2">Business software support</h3>
                   <p className="text-sm text-gray-300">
-                    Interested in a remote IT department? Check the box in the form to discuss offshore team management with NestCraft Solutions.
+                    Need a POS, inventory, financial or operations system? Describe your requirements in the form. Migration and team training can be discussed as part of scope.
                   </p>
                 </div>
               </div>
@@ -256,7 +231,7 @@ export default function ContactPage() {
 
           {/* Form */}
           <div className="lg:col-span-2">
-            {!isSent ? (
+            {!contactDraft ? (
               <motion.form
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -301,21 +276,17 @@ export default function ContactPage() {
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-3 flex items-center">
                       <FiDollarSign className="w-4 h-4 mr-2 text-gray-500" />
-                      Project Budget *
+                      Budget (optional)
                     </label>
                     <select
                       name="budget"
-                      required
                       value={formState.budget}
                       onChange={handleChange}
                       className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-orange-500 focus:border-transparent transition-all duration-300"
                     >
-                      <option value="">Select budget range</option>
-                      <option value="Under $5k">Under $5k</option>
-                      <option value="$5k - $10k">$5k - $10k</option>
-                      <option value="$10k - $25k">$10k - $25k</option>
-                      <option value="$25k - $50k">$25k - $50k</option>
-                      <option value="$50k+">$50k+</option>
+                      <option value="">Select an option</option>
+                      <option value="Flexible">Flexible</option>
+                      <option value="Discuss">Prefer to discuss</option>
                     </select>
                   </div>
                   <div>
@@ -331,7 +302,7 @@ export default function ContactPage() {
                       className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-orange-500 focus:border-transparent transition-all duration-300"
                     >
                       <option value="">When do you need this?</option>
-                      <option value="ASAP">ASAP (1-2 weeks)</option>
+                      <option value="ASAP">As soon as practical</option>
                       <option value="1-2 months">1-2 months</option>
                       <option value="3-6 months">3-6 months</option>
                       <option value="Flexible">Flexible</option>
@@ -347,11 +318,12 @@ export default function ContactPage() {
                   <textarea
                     name="message"
                     required
+                    maxLength={2000}
                     rows="5"
                     value={formState.message}
                     onChange={handleChange}
                     className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-orange-500 focus:border-transparent transition-all duration-300 resize-none"
-                    placeholder="Tell me about your project... web/app development, IT consultancy, or offshore team setup."
+                    placeholder="Tell us about your website or software requirements, integrations, data migration or team training needs."
                   />
                 </div>
 
@@ -364,31 +336,21 @@ export default function ContactPage() {
                     className="mt-1 w-5 h-5 text-orange-600 rounded focus:ring-orange-500 border-gray-300"
                   />
                   <label className="ml-3 text-sm text-gray-700">
-                    <span className="font-semibold">Interested in NestCraft Offshore IT Team</span>
+                    <span className="font-semibold">I may need migration or team training</span>
                     <br />
-                    <span className="text-gray-500">Managed remote IT department for web/app projects and tech operations</span>
+                    <span className="text-gray-500">We can discuss these as part of the project scope.</span>
                   </label>
                 </div>
 
                 <motion.button
                   type="submit"
-                  disabled={isSubmitting}
                   whileHover={{ scale: 1.02, y: -2 }}
                   whileTap={{ scale: 0.98 }}
-                  className="w-full bg-gradient-to-r from-orange-500 to-blue-500 text-white py-4 rounded-xl font-semibold hover:shadow-xl hover:shadow-orange-500/25 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2 shadow-lg"
+                  className="w-full bg-gradient-to-r from-orange-500 to-blue-500 text-white py-4 rounded-xl font-semibold hover:shadow-xl hover:shadow-orange-500/25 transition-all duration-300 flex items-center justify-center space-x-2 shadow-lg"
                 >
-                  {isSubmitting ? (
-                    <>
-                      <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                      <span>Sending...</span>
-                    </>
-                  ) : (
-                    <>
-                      <FaPaperPlane className="w-5 h-5" />
-                      <span>Get Your Free Project Plan</span>
-                      <FiArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </>
-                  )}
+                  <FaPaperPlane className="w-5 h-5" />
+                  <span>Request a quote</span>
+                  <FiArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </motion.button>
 
                 <p className="text-center text-sm text-gray-500 mt-4">
@@ -402,22 +364,16 @@ export default function ContactPage() {
                 className="bg-gradient-to-br from-green-50 to-emerald-50 border border-green-200 rounded-3xl p-12 text-center shadow-lg"
               >
                 <div className="w-20 h-20 bg-gradient-to-r from-green-500 to-emerald-500 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
-                  <FaCheck className="w-8 h-8 text-white" />
+                  <FaPaperPlane className="w-8 h-8 text-white" />
                 </div>
-                <h3 className="text-3xl font-bold text-gray-900 mb-4">Message Sent Successfully!</h3>
+                <h3 className="text-3xl font-bold text-gray-900 mb-4">Your message is ready to send</h3>
                 <p className="text-lg text-gray-600 mb-6 leading-relaxed">
-                  Hi <strong>{formState.name}</strong>, I've received your message and will review it carefully. 
-                  You'll hear back within 24 hours with your detailed project plan.
+                  Choose Email or WhatsApp and press Send in that app. This website does not send automatically. If neither app opens, copy the draft below and send it manually.
                 </p>
+                <textarea aria-label="Your message draft" readOnly value={contactDraft} rows={7} className="mb-6 w-full rounded-xl border border-gray-300 bg-white p-3 text-left text-sm text-gray-700" />
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <motion.button
-                    onClick={() => setIsSent(false)}
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="bg-gradient-to-r from-orange-500 to-blue-500 text-white px-8 py-3 rounded-xl font-semibold hover:shadow-lg transition-all duration-300"
-                  >
-                    Send Another Message
-                  </motion.button>
+                  <motion.a href={emailDraftUrl(contactDraft)} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="bg-gradient-to-r from-orange-500 to-blue-500 text-white px-8 py-3 rounded-xl font-semibold hover:shadow-lg transition-all duration-300">Open email draft</motion.a>
+                  <motion.a href={whatsappDraftUrl(contactDraft)} target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="rounded-xl border border-green-600 px-8 py-3 font-semibold text-green-800 hover:bg-green-50">Open WhatsApp draft</motion.a>
                   <motion.a
                     href="/work"
                     whileHover={{ scale: 1.05 }}
@@ -427,6 +383,7 @@ export default function ContactPage() {
                     View Our Work
                   </motion.a>
                 </div>
+                <button type="button" onClick={() => setContactDraft('')} className="mt-6 text-sm font-semibold text-orange-700 underline">Edit message</button>
               </motion.div>
             )}
           </div>

@@ -43,7 +43,7 @@ export default function CTASection() {
             Ready to Transform Your Business?
           </h2>
           <p className="text-xl text-blue-100 mb-8 leading-relaxed">
-            Let's build something amazing together. Get in touch to start your digital transformation journey.
+            We work remotely with businesses in Pakistan and worldwide. Tell us about your requirements and request a quote.
           </p>
           <motion.a
             href="#contact"
@@ -51,7 +51,7 @@ export default function CTASection() {
             whileTap={{ scale: 0.95 }}
             className="inline-flex items-center space-x-3 bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold hover:shadow-2xl transition-all duration-200 shadow-lg"
           >
-            <span>Start Your Project</span>
+            <span>Discuss your project</span>
             <FaArrowRight className="w-5 h-5" />
           </motion.a>
         </motion.div>

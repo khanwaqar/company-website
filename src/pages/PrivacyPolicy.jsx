@@ -12,9 +12,9 @@ export default function PrivacyPolicy() {
 • Contact information (name, email address, phone number)
 • Project details and requirements
 • Communication records
-• Payment information (processed securely through third-party providers)
+• Any other information you choose to send us
 
-We also automatically collect certain technical information when you use our website, such as IP address, browser type, and usage data.`
+This website may use third-party analytics and contact services that process technical information according to their own policies.`
     },
     {
       icon: FaDatabase,
@@ -22,33 +22,19 @@ We also automatically collect certain technical information when you use our web
       content: `We use the collected information for:
 • Providing and improving our development services
 • Communicating with you about your projects
-• Processing payments and managing accounts
-• Sending important updates and notifications
-• Analyzing website usage to enhance user experience
-• Complying with legal obligations`
+• Responding to inquiries and discussing requested services
+• Maintaining and improving the website where applicable
+• Meeting applicable legal obligations`
     },
     {
       icon: FaUserLock,
       title: "Data Protection & Security",
-      content: `We implement robust security measures to protect your data:
-• Encryption of sensitive information
-• Secure servers and infrastructure
-• Regular security assessments
-• Limited access to personal data
-• Secure development practices
-
-While we take reasonable precautions, no method of transmission over the Internet is 100% secure.`
+      content: `The contact form prepares a message draft for you to send through your own email or WhatsApp application. This website does not transmit the form contents. When you choose to send the draft, the selected email or messaging provider processes it under its own privacy policy. Please do not include passwords, payment-card details, or other sensitive information in an inquiry.`
     },
     {
       icon: FaClock,
       title: "Data Retention",
-      content: `We retain your personal information only for as long as necessary:
-• Project-related data: 7 years after project completion
-• Communication records: 3 years
-• Website analytics: 26 months
-• Payment information: As required by financial regulations
-
-You can request deletion of your data at any time, subject to legal requirements.`
+      content: `We keep inquiry and project information for as long as reasonably needed to respond, manage the requested work, and meet applicable legal obligations. You may contact us to ask about information associated with your inquiry.`
     },
     {
       icon: FaEnvelope,
@@ -58,8 +44,7 @@ You can request deletion of your data at any time, subject to legal requirements
 • Correct inaccurate or incomplete information
 • Request deletion of your personal data
 • Object to or restrict certain processing
-• Data portability
-• Withdraw consent at any time
+• Ask questions about information you have provided
 
 To exercise these rights, contact us at nestcraftsol@gmail.com`
     }
@@ -68,9 +53,9 @@ To exercise these rights, contact us at nestcraftsol@gmail.com`
   return (
     <div className="pt-20 pb-16 bg-gradient-to-b from-gray-50 to-white">
       <Helmet>
-        <title>Privacy Policy – Nest Craft Solutions</title>
-        <meta name="description" content="Learn how Nest Craft protects your privacy and handles your data. We're committed to transparency and security in all our development services." />
-        <link rel="canonical" href="https://nestcraftsol.com/privacy" />
+        <title>Privacy Policy – Nestcraft Solutions</title>
+        <meta name="description" content="Read how Nestcraft Solutions handles information submitted through this website and its third-party services." />
+        <link rel="canonical" href="https://nestcraftsol.com/privacy-policy" />
       </Helmet>
 
       <div className="container mx-auto px-6 max-w-4xl">
@@ -119,14 +104,10 @@ To exercise these rights, contact us at nestcraftsol@gmail.com`
         >
           <h2 className="text-2xl font-bold text-gray-900 mb-4">Our Commitment</h2>
           <p className="text-gray-600 leading-relaxed mb-4">
-            Nest Craft Solutions ("we," "our," or "us") is dedicated to safeguarding your privacy. 
-            As a solo developer operation, we understand the importance of trust and transparency 
-            in handling your personal information.
+            Nestcraft Solutions (SMC-Private) Ltd. ("we," "our," or "us") uses information provided through this website to respond to inquiries and discuss requested services.
           </p>
           <p className="text-gray-600 leading-relaxed">
-            This Privacy Policy applies to all services offered by Nest Craft Solutions, including 
-            web development, mobile app development, and consulting services. By using our services, 
-            you agree to the collection and use of information in accordance with this policy.
+            This policy describes information submitted through this website and the third-party services used to operate it.
           </p>
         </motion.div>
 
@@ -167,9 +148,7 @@ To exercise these rights, contact us at nestcraftsol@gmail.com`
           >
             <h3 className="text-lg font-bold text-gray-900 mb-3">Third-Party Services</h3>
             <p className="text-gray-600 text-sm leading-relaxed">
-              We use trusted third-party services like email providers, payment processors, 
-              and analytics tools. These services have their own privacy policies, and we 
-              ensure they meet our security standards.
+              The contact form does not send information until you choose an email or messaging application and press Send. The website also uses analytics tools to measure website usage; those tools process information under their own privacy policies.
             </p>
           </motion.div>
 
@@ -203,7 +182,7 @@ To exercise these rights, contact us at nestcraftsol@gmail.com`
           <div className="space-y-2 text-sm">
             <p>📧 Email: nestcraftsol@gmail.com</p>
             <p>🌐 Website: nestcraftsol.com</p>
-            <p>📍 Based: Remote (Serving clients worldwide)</p>
+            <p>🌐 Working remotely with businesses in Pakistan and worldwide</p>
           </div>
         </motion.div>
 

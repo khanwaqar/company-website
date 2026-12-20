@@ -11,17 +11,18 @@ import Contact from './pages/ContactUs'
 import AboutPage from './pages/AboutPage'
 import NotFound from './pages/NotFound'
 import PrivacyPolicy from './pages/PrivacyPolicy'
+import { AIPage, CommercePage, LabsPage, PartnershipsPage, ProjectDetailPage } from './pages/Innovation'
 import WhatsAppChat from './components/WhatsappChat'
 import TawkTo from './components/TawkTo'
 
 // 🔥 CLEANED: No trailing spaces anywhere
 const siteConfig = {
-  title: "Nest Craft Solutions - Web & Mobile App Development Agency",
-  description: "Nest Craft Solutions builds scalable web applications, mobile apps, and SaaS platforms. Full-stack development with React, Node.js, and cloud technologies.",
+  title: "Nestcraft Solutions | Software Development & AI Engineering",
+  description: "Your trusted software development and AI engineering partner for custom software, product innovation and intelligent automation.",
   url: "https://nestcraftsol.com",
   image: "https://nestcraftsol.com/assets/logo/logo1.png",
   author: "Nest Craft Solutions",
-  keywords: "web development, mobile app development, SaaS, React, Node.js, full-stack development, software agency, nest craft solutions",
+  keywords: "business websites, e-commerce development, custom business software, POS, inventory, remote software development, Nestcraft Solutions",
   twitterHandle: "@nestcraft",
   locale: "en_US",
   type: "website"
@@ -85,7 +86,7 @@ function Layout() {
               {
                 "@type": "Organization",
                 "@id": "https://nestcraftsol.com/#organization",
-                "name": "Nest Craft Solutions",
+                "name": "Nestcraft Solutions (SMC-Private) Ltd.",
                 "url": "https://nestcraftsol.com",
                 "logo": {
                   "@type": "ImageObject",
@@ -94,12 +95,11 @@ function Layout() {
                 "description": siteConfig.description,
                 "address": {
                   "@type": "PostalAddress",
-                  "addressLocality": "Remote",
-                  "addressCountry": "Worldwide"
+                  "addressCountry": "PK"
                 },
                 "contactPoint": {
                   "@type": "ContactPoint",
-                  "telephone": "+92-307-581-7379",
+                  "telephone": "+92-346-590-9523",
                   "contactType": "customer service",
                   "email": "nestcraftsol@gmail.com",
                   "availableLanguage": "en"
@@ -138,6 +138,12 @@ function Layout() {
           <Route path="/work" element={
             <PageWrapper><Work /></PageWrapper>
           } />
+          <Route path="/work/:slug" element={<PageWrapper><Work /></PageWrapper>} />
+          <Route path="/labs" element={<PageWrapper><LabsPage /></PageWrapper>} />
+          <Route path="/labs/:slug" element={<PageWrapper><ProjectDetailPage /></PageWrapper>} />
+          <Route path="/nestcraft-ai" element={<PageWrapper><AIPage /></PageWrapper>} />
+          <Route path="/commerce360" element={<PageWrapper><CommercePage /></PageWrapper>} />
+          <Route path="/partnerships" element={<PageWrapper><PartnershipsPage /></PageWrapper>} />
           <Route path="/contact" element={
             <PageWrapper><Contact /></PageWrapper>
           } />

@@ -116,7 +116,7 @@ export default function Testimonials() {
               Ready to Become Our Next Success Story?
             </h3>
             <p className="text-neutral-600 mb-6 max-w-2xl mx-auto">
-              Join the growing list of satisfied clients who have transformed their ideas into successful digital products.
+            Discuss your requirements and see whether Nestcraft Solutions is a fit for your project.
             </p>
             <motion.a
               href="#contact"
@@ -124,7 +124,7 @@ export default function Testimonials() {
               whileTap={{ scale: 0.95 }}
               className="inline-block bg-gradient-to-r from-orange-500 to-blue-500 text-white px-8 py-3 rounded-lg font-semibold hover:shadow-lg transition-shadow duration-200 shadow-md"
             >
-              Start Your Project
+              Discuss your project
             </motion.a>
           </div>
         </motion.div>

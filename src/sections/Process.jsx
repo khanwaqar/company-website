@@ -115,7 +115,7 @@ export default function Process() {
         >
           <div className="bg-white rounded-2xl p-8 shadow-lg border border-neutral-200 max-w-2xl mx-auto">
             <h3 className="text-2xl font-bold text-neutral-900 mb-4">
-              Ready to Start Your Project?
+              Ready to discuss your project?
             </h3>
             <p className="text-neutral-600 mb-6">
               Let's discuss how our proven process can bring your vision to life.
@@ -124,7 +124,7 @@ export default function Process() {
               href="#contact"
               className="inline-flex items-center space-x-2 bg-gradient-to-r from-orange-500 to-blue-500 text-white px-8 py-3 rounded-lg font-semibold hover:shadow-lg transition-all duration-200"
             >
-              <span>Start Your Project</span>
+              <span>Discuss your project</span>
               <FaRocket className="w-4 h-4" />
             </a>
           </div>

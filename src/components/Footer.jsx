@@ -20,7 +20,11 @@ export default function Footer() {
   const quickLinks = [
     { name: "Home", href: "/" },
     { name: "Services", href: "/services" },
-    { name: "Portfolio", href: "/work" },
+    { name: "Work", href: "/work" },
+    { name: "Labs", href: "/labs" },
+    { name: "Nestcraft AI", href: "/nestcraft-ai" },
+    { name: "Commerce360", href: "/commerce360" },
+    { name: "Agency partnerships", href: "/partnerships" },
     { name: "About", href: "/about" },
     { name: "Contact", href: "/contact" },
     { name: "Privacy Policy", href: "/privacy-policy" }
@@ -51,7 +55,7 @@ export default function Footer() {
               transition={{ duration: 0.5, delay: 0.1 }}
               className="text-neutral-400 max-w-md"
             >
-              NestCraft Solutions builds innovative web & app solutions, sponsors offshore IT teams, and helps businesses scale with technology.
+              Nestcraft Solutions builds business websites, e-commerce stores and custom software shaped around business requirements.
             </motion.p>
 
             <motion.div
@@ -149,7 +153,6 @@ export default function Footer() {
                   <FaPhone /> +92 (346) 590-9523
                 </a>
               </p>
-              <p>Available 24/7 for emergencies</p>
               <motion.a
                 href={whatsappLink}
                 target="_blank"
