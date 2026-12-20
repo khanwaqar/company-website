@@ -12,6 +12,9 @@ export default function Navbar() {
     { name: 'Home', href: '/' },
     { name: 'Services', href: '/services' },
     { name: 'Work', href: '/work' },
+    { name: 'Labs', href: '/labs' },
+    { name: 'Nestcraft AI', href: '/nestcraft-ai' },
+    { name: 'Commerce360', href: '/commerce360' },
     { name: 'About', href: '/about' },
     { name: 'Contact', href: '/contact' }
   ]
@@ -34,7 +37,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Menu */}
-          <div className="hidden lg:flex items-center space-x-8">
+          <div className="hidden xl:flex items-center space-x-5">
             {menuItems.map((item) => (
               <motion.div key={item.name} whileHover={{ y: -2 }}>
                 <Link
@@ -52,7 +55,7 @@ export default function Navbar() {
               href="/contact"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="bg-gradient-to-r from-orange-500 to-blue-500 text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all duration-200 shadow-md"
+              className="bg-neutral-900 text-white px-5 py-3 rounded-lg font-semibold hover:bg-orange-700 transition-all duration-200 shadow-md"
               onClick={handleLinkClick}
             >
               Discuss your project
@@ -60,7 +63,7 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="lg:hidden">
+          <div className="xl:hidden">
             <motion.button
               whileTap={{ scale: 0.95 }}
               onClick={() => setIsOpen(!isOpen)}
@@ -80,7 +83,7 @@ export default function Navbar() {
           initial={false}
           animate={{ height: isOpen ? 'auto' : 0, opacity: isOpen ? 1 : 0 }}
           transition={{ duration: 0.3 }}
-          className="lg:hidden bg-white border-t border-neutral-100 overflow-hidden"
+          className="xl:hidden bg-white border-t border-neutral-100 overflow-hidden"
         >
           <div className="py-4 space-y-4">
             {menuItems.map((item) => (

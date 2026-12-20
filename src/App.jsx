@@ -11,13 +11,14 @@ import Contact from './pages/ContactUs'
 import AboutPage from './pages/AboutPage'
 import NotFound from './pages/NotFound'
 import PrivacyPolicy from './pages/PrivacyPolicy'
+import { AIPage, CommercePage, LabsPage, PartnershipsPage, ProjectDetailPage } from './pages/Innovation'
 import WhatsAppChat from './components/WhatsappChat'
 import TawkTo from './components/TawkTo'
 
 // 🔥 CLEANED: No trailing spaces anywhere
 const siteConfig = {
-  title: "Nestcraft Solutions – Websites & Custom Business Software",
-  description: "Nestcraft Solutions works remotely with businesses in Pakistan and worldwide to build websites, e-commerce stores and custom business software.",
+  title: "Nestcraft Solutions | Software Development & AI Engineering",
+  description: "Your trusted software development and AI engineering partner for custom software, product innovation and intelligent automation.",
   url: "https://nestcraftsol.com",
   image: "https://nestcraftsol.com/assets/logo/logo1.png",
   author: "Nest Craft Solutions",
@@ -137,6 +138,12 @@ function Layout() {
           <Route path="/work" element={
             <PageWrapper><Work /></PageWrapper>
           } />
+          <Route path="/work/:slug" element={<PageWrapper><Work /></PageWrapper>} />
+          <Route path="/labs" element={<PageWrapper><LabsPage /></PageWrapper>} />
+          <Route path="/labs/:slug" element={<PageWrapper><ProjectDetailPage /></PageWrapper>} />
+          <Route path="/nestcraft-ai" element={<PageWrapper><AIPage /></PageWrapper>} />
+          <Route path="/commerce360" element={<PageWrapper><CommercePage /></PageWrapper>} />
+          <Route path="/partnerships" element={<PageWrapper><PartnershipsPage /></PageWrapper>} />
           <Route path="/contact" element={
             <PageWrapper><Contact /></PageWrapper>
           } />

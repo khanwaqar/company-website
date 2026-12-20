@@ -1,15 +1,8 @@
 import { Helmet } from 'react-helmet-async'
-import { projectsData } from '../sections/data/projectData'
+import { Link, useParams } from 'react-router-dom'
 
 export default function WorkPage() {
-  const repositoryDemoSlugs = new Set([
-    'newshub-ai-news-platform',
-    'finora-freelance-marketplace',
-    'point-of-sale-retail-system',
-    'sales-deals-ai-aggregator',
-    'weather-app-react',
-    'forex-converter-react',
-  ])
+  const { slug } = useParams()
   const featuredDemos = [
     {
       id: 'aabroo',
@@ -18,6 +11,7 @@ export default function WorkPage() {
       overview: 'Aabroo is an in-house modest-wear and hijab brand supported by a full-fledged e-commerce operations platform. Its public storefront includes product and category browsing, product pages, a shopping cart, cash-on-delivery information, delivery and returns details, size help, and customer care.',
       features: ['Browse modest-wear and hijab categories and product details', 'Shopping cart and cash-on-delivery information', 'Shipping, returns, size-help and customer-care pages'],
       image: 'https://www.aabroo.com.pk/storefront/hero/home-desktop.webp',
+      imageAlt: 'Aabroo Hijab storefront project preview',
       demo: 'https://www.aabroo.com.pk',
     },
     {
@@ -43,21 +37,22 @@ export default function WorkPage() {
       demo: 'https://pos-demo.nestcraftsol.com',
     },
   ]
-  const projects = [...featuredDemos, ...projectsData.filter((project) => repositoryDemoSlugs.has(project.slug))]
+  const projects = featuredDemos
+  const selectedProject = featuredDemos.find((project) => project.id === slug)
 
   return (
     <main className="min-h-screen bg-gray-50 pt-28 pb-16">
       <Helmet>
-        <title>Selected Projects & Demos – Nestcraft Solutions</title>
-        <meta name="description" content="Explore Aabroo, Nestcraft's in-house modest-wear and hijab brand, along with a fictional restaurant concept and an interactive POS and inventory demo." />
+        <title>Work & Demonstrations | Nestcraft Solutions</title>
+        <meta name="description" content="Explore Aabroo Hijab, Cedar & Stone restaurant website demo and the Point of Sale retail demonstration from Nestcraft Solutions." />
         <link rel="canonical" href="https://nestcraftsol.com/work" />
       </Helmet>
-      <header className="bg-gray-900 px-6 py-16 text-center text-white">
+      {slug && selectedProject ? <header className="bg-gray-900 px-6 py-16 text-center text-white"><p className="mb-3 text-sm uppercase tracking-widest text-orange-300">{selectedProject.status}</p><h1 className="mb-4 text-4xl font-bold md:text-5xl">{selectedProject.projectName}</h1><p className="mx-auto max-w-3xl text-lg text-gray-300">{selectedProject.overview}</p></header> : <header className="bg-gray-900 px-6 py-16 text-center text-white">
         <h1 className="mb-4 text-4xl font-bold md:text-5xl">Selected projects & demos</h1>
         <p className="mx-auto max-w-3xl text-lg text-gray-300">Explore an in-house brand and project concepts. The demos are not presented as client case studies, and no client outcomes are implied.</p>
-      </header>
+      </header>}
       <section className="container mx-auto grid max-w-7xl grid-cols-1 gap-6 px-6 py-12 md:grid-cols-2 lg:grid-cols-3" aria-label="Selected projects and demos">
-        {projects.map((project) => {
+        {(selectedProject ? [selectedProject] : projects).map((project) => {
           const stack = Object.values(project.techStack || {}).join(', ') || project.tags?.join(', ')
           return <article key={project.id} className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
             {project.image && <img src={project.image} alt={project.imageAlt || `${project.projectName} preview`} loading="lazy" className="h-48 w-full bg-gray-100 object-cover" />}
@@ -66,10 +61,12 @@ export default function WorkPage() {
               <h2 className="mb-2 text-xl font-bold text-gray-900">{project.projectName}</h2>
               <p className="mb-4 text-gray-600">{project.overview || project.projectDesc}</p>
               {project.features?.length > 0 && <ul className="mb-4 list-inside list-disc space-y-1 text-sm text-gray-600">{project.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>}
+              <p className="mb-4 text-sm text-gray-600"><strong>Business problem:</strong> {project.id === 'aabroo' ? 'A modest fashion business needs a digital storefront and workflows to support product discovery and customer orders.' : project.id === 'restaurant-demo' ? 'A restaurant needs a clear, mobile-friendly place to present its identity, menu and visitor information.' : 'Retailers need a simple way to explore sales and inventory workflows in a low-risk demonstration environment.'}</p>
               {stack && <p className="mb-4 text-sm text-gray-700"><strong>Stack:</strong> {stack}</p>}
               <div className="flex flex-wrap gap-4">
                 {project.demo && <a className="font-semibold text-orange-700 underline" href={project.demo} target="_blank" rel="noopener noreferrer">{project.status === 'In-house brand' ? 'Visit storefront' : 'Open demo'}</a>}
                 {project.code && <a className="font-semibold text-orange-700 underline" href={project.code} target="_blank" rel="noopener noreferrer">View source</a>}
+                <Link className="font-semibold text-orange-700 underline" to={`/work/${project.id}`}>Detailed project ↗</Link>
               </div>
             </div>
           </article>
