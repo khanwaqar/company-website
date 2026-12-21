@@ -16,6 +16,10 @@ export default function ContactPage() {
     interestedInOffshoreTeam: false
   })
   const [contactDraft, setContactDraft] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitted, setSubmitted] = useState(false)
+  const [notificationSent, setNotificationSent] = useState(false)
+  const [submissionError, setSubmissionError] = useState('')
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target
@@ -25,14 +29,33 @@ export default function ContactPage() {
     })
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    setContactDraft(formatContactDraft(formState))
-    if (window.gtag) {
-      window.gtag('event', 'form_submit', {
-        event_category: 'lead',
-        event_label: 'contact_draft_created',
-      });
+    setIsSubmitting(true)
+    setSubmissionError('')
+    try {
+      const response = await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          type: 'project_enquiry',
+          ...formState,
+          message: formState.message,
+          website: new FormData(e.currentTarget).get('website'),
+          source: window.location.pathname,
+        }),
+      })
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.error || 'Your enquiry could not be recorded.')
+      setNotificationSent(Boolean(result.notificationSent))
+      setSubmitted(true)
+      window.gtag?.('event', 'lead_recorded', { event_category: 'lead', event_label: 'contact_enquiry' })
+    } catch (error) {
+      setSubmissionError(error.message || 'Secure submission is unavailable.')
+      setContactDraft(formatContactDraft(formState))
+      window.gtag?.('event', 'form_draft_created', { event_category: 'lead', event_label: 'contact_draft_created' })
+    } finally {
+      setIsSubmitting(false)
     }
   }
 
@@ -231,7 +254,12 @@ export default function ContactPage() {
 
           {/* Form */}
           <div className="lg:col-span-2">
-            {!contactDraft ? (
+            {submitted ? (
+              <div role="status" className="bg-green-50 border border-green-200 rounded-3xl p-12 text-center shadow-lg">
+                <h2 className="text-3xl font-bold text-gray-900 mb-4">Enquiry recorded</h2>
+                <p className="text-lg text-gray-700">Your enquiry has been securely recorded.{notificationSent ? ' The team has been notified.' : ' Email notification could not be confirmed; for time-sensitive enquiries, contact us directly at nestcraftsol@gmail.com.'}</p>
+              </div>
+            ) : !contactDraft ? (
               <motion.form
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -326,6 +354,9 @@ export default function ContactPage() {
                     placeholder="Tell us about your website or software requirements, integrations, data migration or team training needs."
                   />
                 </div>
+                <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
+                  <label>Leave this field empty<input name="website" tabIndex="-1" autoComplete="off" /></label>
+                </div>
 
                 <div className="flex items-start mb-8 p-4 bg-gradient-to-r from-orange-50 to-blue-50 rounded-xl border border-orange-200">
                   <input
@@ -344,18 +375,20 @@ export default function ContactPage() {
 
                 <motion.button
                   type="submit"
+                  disabled={isSubmitting}
                   whileHover={{ scale: 1.02, y: -2 }}
                   whileTap={{ scale: 0.98 }}
                   className="w-full bg-gradient-to-r from-orange-500 to-blue-500 text-white py-4 rounded-xl font-semibold hover:shadow-xl hover:shadow-orange-500/25 transition-all duration-300 flex items-center justify-center space-x-2 shadow-lg"
                 >
                   <FaPaperPlane className="w-5 h-5" />
-                  <span>Request a quote</span>
+                  <span>{isSubmitting ? 'Sending securely…' : 'Send project enquiry'}</span>
                   <FiArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </motion.button>
 
                 <p className="text-center text-sm text-gray-500 mt-4">
-                  No spam, just a real conversation about your project. We respect your privacy.
+                  Secure storage is attempted first. If it is unavailable, your details are not sent and you can use an email or WhatsApp draft instead.
                 </p>
+                {submissionError && <p role="alert" className="mt-3 text-center text-sm text-amber-800">{submissionError} You can still prepare an email or WhatsApp draft below.</p>}
               </motion.form>
             ) : (
               <motion.div

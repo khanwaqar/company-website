@@ -14,7 +14,7 @@ export default function PrivacyPolicy() {
 • Communication records
 • Any other information you choose to send us
 
-This website may use third-party analytics and contact services that process technical information according to their own policies.`
+When secure enquiry storage is configured, the website also collects the name, email address, enquiry text and optional details that you submit through its forms.`
     },
     {
       icon: FaDatabase,
@@ -29,12 +29,12 @@ This website may use third-party analytics and contact services that process tec
     {
       icon: FaUserLock,
       title: "Data Protection & Security",
-      content: `The contact form prepares a message draft for you to send through your own email or WhatsApp application. This website does not transmit the form contents. When you choose to send the draft, the selected email or messaging provider processes it under its own privacy policy. Please do not include passwords, payment-card details, or other sensitive information in an inquiry.`
+      content: `When secure enquiry storage is configured, form submissions are transmitted over HTTPS and stored in a restricted Supabase database for the purpose of responding to your enquiry. If storage is unavailable, the website does not record the form and offers an email or WhatsApp draft instead. Any draft is sent only if you choose to send it in your email or messaging application. Please do not include passwords, payment-card details, or other sensitive information in an enquiry.`
     },
     {
       icon: FaClock,
       title: "Data Retention",
-      content: `We keep inquiry and project information for as long as reasonably needed to respond, manage the requested work, and meet applicable legal obligations. You may contact us to ask about information associated with your inquiry.`
+      content: `Enquiry records are retained only as long as needed to respond, manage related work and meet applicable legal obligations. You may contact us at nestcraftsol@gmail.com to ask about or request deletion of information associated with your enquiry.`
     },
     {
       icon: FaEnvelope,
@@ -148,7 +148,7 @@ To exercise these rights, contact us at nestcraftsol@gmail.com`
           >
             <h3 className="text-lg font-bold text-gray-900 mb-3">Third-Party Services</h3>
             <p className="text-gray-600 text-sm leading-relaxed">
-              The contact form does not send information until you choose an email or messaging application and press Send. The website also uses analytics tools to measure website usage; those tools process information under their own privacy policies.
+              Securely stored form submissions are processed by Supabase as our database service. The website also uses Google Analytics and LinkedIn Insight Tag; these services may process usage and device information under their respective privacy policies. Email and WhatsApp drafts are handled by those providers only if you choose to send them.
             </p>
           </motion.div>
 
@@ -161,9 +161,7 @@ To exercise these rights, contact us at nestcraftsol@gmail.com`
           >
             <h3 className="text-lg font-bold text-gray-900 mb-3">International Data</h3>
             <p className="text-gray-600 text-sm leading-relaxed">
-              As a remote service provider, your data may be processed outside your country. 
-              We ensure adequate protection through standard contractual clauses and other 
-              appropriate safeguards.
+              Our hosting, database and analytics providers may process information in countries other than yours. Their processing is subject to their published privacy terms and the configuration of the relevant service.
             </p>
           </motion.div>
         </div>

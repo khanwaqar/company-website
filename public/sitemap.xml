@@ -7,7 +7,7 @@
   <!-- Home Page -->
   <url>
     <loc>https://www.nestcraftsol.com/</loc>
-    <lastmod>2024-01-15</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -44,6 +44,14 @@
   <url><loc>https://www.nestcraftsol.com/commerce360</loc><priority>0.8</priority></url>
   <url><loc>https://www.nestcraftsol.com/labs</loc><priority>0.8</priority></url>
   <url><loc>https://www.nestcraftsol.com/partnerships</loc><priority>0.8</priority></url>
+  <url><loc>https://www.nestcraftsol.com/labs/skypulse</loc><priority>0.6</priority></url>
+  <url><loc>https://www.nestcraftsol.com/labs/forexpulse</loc><priority>0.6</priority></url>
+  <url><loc>https://www.nestcraftsol.com/labs/tripverse</loc><priority>0.6</priority></url>
+  <url><loc>https://www.nestcraftsol.com/labs/dealpulse</loc><priority>0.6</priority></url>
+  <url><loc>https://www.nestcraftsol.com/labs/newshub</loc><priority>0.6</priority></url>
+  <url><loc>https://www.nestcraftsol.com/labs/finora</loc><priority>0.6</priority></url>
+  <url><loc>https://www.nestcraftsol.com/labs/careerpilot</loc><priority>0.6</priority></url>
+  <url><loc>https://www.nestcraftsol.com/labs/committeemate</loc><priority>0.6</priority></url>
 
   <!-- Career Pages -->
   <url>

@@ -8,22 +8,56 @@ function Header({ eyebrow, title, body }) {
   return <header className="nc-subhero"><div className={wrap}><span className="nc-kicker">{eyebrow}</span><h1>{title}</h1><p>{body}</p></div></header>
 }
 export function LabsPage() {
-  return <main className="nc-page nc-innovation"><Helmet><title>Nestcraft Labs | Engineering Experiments & Portfolio Projects</title><meta name="description" content="Explore Nestcraft Labs experiments and portfolio demonstrations in weather, finance, travel, deals, news and mobile apps."/><link rel="canonical" href="https://www.nestcraftsol.com/labs"/></Helmet><Header eyebrow="RESEARCH · EXPERIMENT · LEARN" title="Nestcraft Labs" body="A space for engineering experimentation, technical research and portfolio demonstrations. These projects are not presented as established commercial products."/><section className={`${wrap} nc-catalog`}><div className="nc-catalog-grid">{labProjects.map((p,i)=><article className="nc-catalog-card" key={p.name}><div className="nc-card-symbol">{String(i+1).padStart(2,'0')}</div><div className="nc-card-label">{p.platform} <span>·</span> {p.status}</div><h2>{p.name}</h2><p>{p.description}</p><p className="nc-stack"><b>Technology</b> {p.stack}</p>{p.note&&<p className="nc-note">{p.note}</p>}<div className="nc-card-actions"><Link to={`/labs/${p.name.toLowerCase()}`}>Project details ↗</Link>{p.href&&<a href={p.href} target="_blank" rel="noreferrer">Live demo ↗</a>}{p.code&&<a href={p.code} target="_blank" rel="noreferrer">GitHub ↗</a>}</div></article>)}</div></section><div className={wrap}><p className="nc-footnote">Demos and development status reflect available project information at publication time. Availability and functionality may change.</p></div></main>
+  return <main className="nc-page nc-innovation"><Helmet><title>Nestcraft Labs | Engineering Experiments & Portfolio Projects</title><meta name="description" content="Explore Nestcraft Labs experiments and portfolio demonstrations in weather, finance, travel, deals, news and mobile apps."/><link rel="canonical" href="https://www.nestcraftsol.com/labs"/></Helmet><Header eyebrow="RESEARCH · EXPERIMENT · LEARN" title="Nestcraft Labs" body="A space for engineering experimentation, technical research and portfolio demonstrations. These projects are not presented as established commercial products."/><section className={`${wrap} nc-catalog`}><div className="nc-catalog-grid">{labProjects.map((p,i)=><article className="nc-catalog-card" key={p.name}>{p.image ? <img className="nc-lab-image" src={p.image} alt={`${p.name} project screenshot`} loading="lazy" /> : <div className="nc-card-symbol">{String(i+1).padStart(2,'0')}</div>}<div className="nc-card-label">{p.platform} <span>·</span> {p.status}</div><h2>{p.name}</h2><p>{p.description}</p><p className="nc-stack"><b>Technology</b> {p.stack}</p>{p.note&&<p className="nc-note">{p.note}</p>}<div className="nc-card-actions"><Link to={`/labs/${p.name.toLowerCase()}`}>Project details ↗</Link>{p.href&&<a href={p.href} target="_blank" rel="noreferrer">Live demo ↗</a>}{p.code&&<a href={p.code} target="_blank" rel="noreferrer">GitHub ↗</a>}</div></article>)}</div></section><div className={wrap}><p className="nc-footnote">Demos and development status reflect available project information at publication time. Availability and functionality may change.</p></div></main>
 }
 
 function InterestForm({ product }) {
   const [draft, setDraft] = useState('')
-  const submit = (e) => {
+  const [sending, setSending] = useState(false)
+  const [sent, setSent] = useState(false)
+  const [notificationSent, setNotificationSent] = useState(false)
+  const [error, setError] = useState('')
+  const submit = async (e) => {
     e.preventDefault()
     const d = new FormData(e.currentTarget)
     const text = `AI product interest registration\nName: ${d.get('name')}\nEmail: ${d.get('email')}\nCompany: ${d.get('company') || 'Not provided'}\nProduct: ${product}\nUse case: ${d.get('usecase')}`
-    setDraft(text)
+    setSending(true)
+    setError('')
+    try {
+      const response = await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          type: 'product_interest',
+          name: d.get('name'),
+          email: d.get('email'),
+          company: d.get('company'),
+          interest: product,
+          message: d.get('usecase'),
+          website: d.get('website'),
+          source: window.location.pathname,
+        }),
+      })
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.error || 'Your interest could not be recorded.')
+      setNotificationSent(Boolean(result.notificationSent))
+      setSent(true)
+    } catch (err) {
+      setError(err.message || 'Secure submission is unavailable.')
+      setDraft(text)
+    } finally {
+      setSending(false)
+    }
   }
-  if (draft) return <div className="nc-interest-draft" role="status"><b>Your interest message is ready.</b><p>This site does not submit it automatically. Choose email and send, or copy the message below.</p><a href={`mailto:nestcraftsol@gmail.com?subject=${encodeURIComponent(`Interest in ${product}`)}&body=${encodeURIComponent(draft)}`}>Open email draft ↗</a><textarea readOnly aria-label="Interest message draft" value={draft}/><button onClick={()=>setDraft('')}>Edit registration</button></div>
-  return <form className="nc-interest-form" onSubmit={submit}><label>Name<input name="name" required maxLength="100" autoComplete="name"/></label><label>Email<input type="email" name="email" required maxLength="254" autoComplete="email"/></label><label>Company name <span>(optional)</span><input name="company" maxLength="120" autoComplete="organization"/></label><label>Intended use case<textarea name="usecase" required minLength="10" maxLength="1000" rows="3"/></label><button type="submit">Register your interest ↗</button><small>Submitting creates an email draft; no information is transmitted until you send it.</small></form>
+  if (sent) return <p className="nc-interest-draft" role="status"><b>Interest recorded.</b><span>Your message has been securely stored{notificationSent ? ' and the team has been notified.' : '; email notification could not be confirmed. Contact nestcraftsol@gmail.com for time-sensitive enquiries.'} This product remains planned for development and is not currently available.</span></p>
+  if (draft) return <div className="nc-interest-draft" role="status"><b>Your interest message is ready.</b><p>{error || 'Secure storage is unavailable.'} Nothing was stored. Choose email and send, or copy the message below.</p><a href={`mailto:nestcraftsol@gmail.com?subject=${encodeURIComponent(`Interest in ${product}`)}&body=${encodeURIComponent(draft)}`}>Open email draft ↗</a><textarea readOnly aria-label="Interest message draft" value={draft}/><button onClick={()=>setDraft('')}>Edit registration</button></div>
+  return <form className="nc-interest-form" onSubmit={submit}><label>Name<input name="name" required maxLength="100" autoComplete="name"/></label><label>Email<input type="email" name="email" required maxLength="254" autoComplete="email"/></label><label>Company name <span>(optional)</span><input name="company" maxLength="120" autoComplete="organization"/></label><label>Intended use case<textarea name="usecase" required minLength="10" maxLength="1000" rows="3"/></label><label className="nc-honeypot" aria-hidden="true">Leave blank<input name="website" tabIndex="-1" autoComplete="off"/></label>{error&&<small role="alert">{error} Nothing was stored. You can prepare an email draft below instead.</small>}<button type="submit" disabled={sending}>{sending?'Sending securely…':'Register your interest ↗'}</button><small>Secure storage is attempted first. If unavailable, nothing is sent and an email draft is offered.</small></form>
 }
 export function AIPage() {
-  return <main className="nc-page nc-innovation"><Helmet><title>Nestcraft AI | Planned AI Product Concepts</title><meta name="description" content="Discover Nestcraft AI product concepts for business automation, knowledge assistants and mobile applications. All products are planned for development."/><link rel="canonical" href="https://www.nestcraftsol.com/nestcraft-ai"/></Helmet><Header eyebrow="NESTCRAFT AI · PRODUCT CONCEPTS" title="Building intelligent products for real-world problems." body="Nestcraft AI explores intelligent software powered by language models, AI agents, retrieval-augmented generation, computer vision and automation. The products below are concepts planned for development—not currently available products."/><section className={wrap}><div className="nc-ai-disclaimer"><b>STATUS FOR EVERY PRODUCT: Planned for Development</b><span>These concepts are not completed, available for purchase or accepting subscriptions. Registering interest opens an email draft; it does not promise availability.</span></div>{['AI Business Products','AI Mobile Applications'].map(group=><section className="nc-product-group" key={group}><div className="nc-section-head"><div><span className="nc-kicker">PLANNED PORTFOLIO</span><h2>{group}</h2></div></div><div className="nc-ai-grid">{aiProducts.filter(p=>p.category=== (group==='AI Business Products'?'AI Business Product':'AI Mobile Application')).map((p,i)=><article className="nc-ai-card" key={p.name}><span className="nc-ai-icon" aria-hidden="true">{['✳','◉','▧','⌁','◇','⌖'][i%6]}</span><span className="nc-status">Planned for Development</span><h3>{p.name}</h3><p>{p.description}</p><span className="nc-card-label">{p.category}</span><details><summary>Register your interest</summary><InterestForm product={p.name}/></details></article>)}</div></section>)}</section></main>
+  const [category, setCategory] = useState('All')
+  const categories = ['All', 'AI Business Product', 'AI Mobile Application']
+  const visibleProducts = aiProducts.filter((p) => category === 'All' || p.category === category)
+  return <main className="nc-page nc-innovation"><Helmet><title>Nestcraft AI | Planned AI Product Concepts</title><meta name="description" content="Discover Nestcraft AI product concepts for business automation, knowledge assistants and mobile applications. All products are planned for development."/><link rel="canonical" href="https://www.nestcraftsol.com/nestcraft-ai"/></Helmet><Header eyebrow="NESTCRAFT AI · PRODUCT CONCEPTS" title="Building intelligent products for real-world problems." body="Nestcraft AI explores intelligent software powered by language models, AI agents, retrieval-augmented generation, computer vision and automation. The products below are concepts planned for development—not currently available products."/><section className={wrap}><div className="nc-ai-disclaimer"><b>STATUS FOR EVERY PRODUCT: Planned for Development</b><span>These concepts are not completed, available for purchase or accepting subscriptions. Registering interest opens an email draft; it does not promise availability.</span></div><div className="nc-ai-filters" role="group" aria-label="Filter AI products">{categories.map((item) => <button key={item} type="button" aria-pressed={category === item} onClick={() => setCategory(item)}>{item === 'All' ? 'All 24' : item === 'AI Business Product' ? 'Business (12)' : 'Mobile (12)'}</button>)}</div><div className="nc-ai-grid">{visibleProducts.map((p,i)=><article className="nc-ai-card" key={p.name}><span className="nc-ai-icon" aria-hidden="true">{['✳','◉','▧','⌁','◇','⌖'][i%6]}</span><span className="nc-status">Planned for Development</span><h3>{p.name}</h3><p>{p.description}</p><span className="nc-card-label">{p.category}</span><details><summary>Register your interest</summary><InterestForm product={p.name}/></details></article>)}</div></section></main>
 }
 export function CommercePage() {
   const features=['E-commerce storefront management','Product and inventory management','Order management','Customer relationship management','Point of sale','Courier and payment integrations','WhatsApp commerce','AI-powered sales assistance','Business analytics','Multi-channel commerce management']
