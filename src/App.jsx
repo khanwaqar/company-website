@@ -18,7 +18,7 @@ import TawkTo from './components/TawkTo'
 // 🔥 CLEANED: No trailing spaces anywhere
 const siteConfig = {
   title: "Nestcraft Solutions | Software Development & AI Engineering",
-  description: "Your trusted software development and AI engineering partner for custom software, product innovation and intelligent automation.",
+  description: "Remote software development and AI engineering for businesses and agencies in Pakistan and internationally.",
   url: "https://www.nestcraftsol.com",
   image: "https://www.nestcraftsol.com/assets/logo/logo1.png",
   author: "Nestcraft Solutions",

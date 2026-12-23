@@ -1,6 +1,6 @@
 // pages/PrivacyPolicy.jsx
 import { motion } from 'framer-motion'
-import { Helmet } from 'react-helmet-async'
+import SEO from '../components/SEO'
 import { FaShieldAlt, FaUserLock, FaDatabase, FaEnvelope, FaClock } from 'react-icons/fa'
 
 export default function PrivacyPolicy() {
@@ -52,11 +52,7 @@ To exercise these rights, contact us at nestcraftsol@gmail.com`
 
   return (
     <div className="pt-20 pb-16 bg-gradient-to-b from-gray-50 to-white">
-      <Helmet>
-        <title>Privacy Policy – Nestcraft Solutions</title>
-        <meta name="description" content="Read how Nestcraft Solutions handles information submitted through this website and its third-party services." />
-        <link rel="canonical" href="https://www.nestcraftsol.com/privacy-policy" />
-      </Helmet>
+<SEO title="Privacy Policy | Nestcraft Solutions" description="Review how Nestcraft Solutions uses and protects contact details and project information submitted through its website forms." url="https://www.nestcraftsol.com/privacy-policy" />
 
       <div className="container mx-auto px-6 max-w-4xl">
         {/* Hero Section */}

@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { FaPaperPlane, FaCalendarAlt, FaEnvelope, FaRocket, FaUsers, FaLightbulb, FaPhone, FaMapMarkerAlt } from 'react-icons/fa'
 import { FiMessageSquare, FiUser, FiMail, FiDollarSign, FiClock, FiArrowRight } from 'react-icons/fi'
-import { Helmet } from 'react-helmet-async'
+import SEO from '../components/SEO'
 import { emailDraftUrl, formatContactDraft, whatsappDraftUrl } from '../lib/contactDraft'
 
 export default function ContactPage() {
@@ -85,11 +85,7 @@ export default function ContactPage() {
 
   return (
     <div className="pt-20 pb-16 bg-gradient-to-b from-gray-50 to-white min-h-screen">
-      <Helmet>
-        <title>Discuss Your Project – Nestcraft Solutions</title>
-        <meta name="description" content="Discuss a website, e-commerce or custom business software project with Nestcraft Solutions. We work remotely with businesses in Pakistan and worldwide." />
-        <link rel="canonical" href="https://www.nestcraftsol.com/contact" />
-      </Helmet>
+<SEO title="Discuss Your Project | Nestcraft Solutions" description="Tell Nestcraft about your website, e-commerce or software project. Enquiries use secure storage when available, with email or WhatsApp draft fallback." url="https://www.nestcraftsol.com/contact" />
 
       {/* Enhanced Hero Section */}
       <section className="relative bg-gradient-to-br from-gray-900 via-gray-800 to-blue-900/30 py-20 lg:py-28 overflow-hidden">

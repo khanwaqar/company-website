@@ -1,4 +1,4 @@
-import { Helmet } from 'react-helmet-async'
+import SEO from '../components/SEO'
 import { Link, useParams } from 'react-router-dom'
 import NotFound from './NotFound'
 
@@ -40,16 +40,23 @@ export default function WorkPage() {
   ]
   const projects = featuredDemos
   const selectedProject = featuredDemos.find((project) => project.id === slug)
+  const pageTitle = selectedProject ? `${selectedProject.projectName} | Nestcraft Work` : 'Work & Demonstrations | Nestcraft Solutions'
+  const detailDescriptions = {
+    aabroo: 'Aabroo is Nestcraft’s in-house modest-wear brand, with an e-commerce storefront for product browsing, carts and customer information.',
+    'restaurant-demo': 'A fictional restaurant website demo with sample menu, prices, hours and illustrative location details. It does not collect reservations.',
+    'pos-demo': 'An interactive retail sandbox with fictional sample data for exploring point-of-sale and inventory workflows. It is not a production system.',
+  }
+  const pageDescription = selectedProject ? detailDescriptions[slug] : 'View Aabroo, Nestcraft’s in-house modest-wear e-commerce brand, and clearly labeled fictional restaurant and point-of-sale demos.'
 
   if (slug && !selectedProject) return <NotFound />
 
   return (
     <main className="min-h-screen bg-gray-50 pt-28 pb-16">
-      <Helmet>
-        <title>{selectedProject ? `${selectedProject.projectName} | Nestcraft Work` : 'Work & Demonstrations | Nestcraft Solutions'}</title>
-        <meta name="description" content={selectedProject ? selectedProject.overview : 'Explore an in-house e-commerce brand and clearly labeled fictional website and retail software demonstrations from Nestcraft Solutions.'} />
-        <link rel="canonical" href={`https://www.nestcraftsol.com${selectedProject ? `/work/${slug}` : '/work'}`} />
-      </Helmet>
+      <SEO
+        title={pageTitle}
+        description={pageDescription}
+        url={`https://www.nestcraftsol.com${selectedProject ? `/work/${slug}` : '/work'}`}
+      />
       {slug && selectedProject ? <header className="bg-gray-900 px-6 py-16 text-center text-white"><p className="mb-3 text-sm uppercase tracking-widest text-orange-300">{selectedProject.status}</p><h1 className="mb-4 text-4xl font-bold md:text-5xl">{selectedProject.projectName}</h1><p className="mx-auto max-w-3xl text-lg text-gray-300">{selectedProject.overview}</p></header> : <header className="bg-gray-900 px-6 py-16 text-center text-white">
         <h1 className="mb-4 text-4xl font-bold md:text-5xl">Selected projects & demos</h1>
         <p className="mx-auto max-w-3xl text-lg text-gray-300">Explore an in-house brand and project concepts. The demos are not presented as client case studies, and no client outcomes are implied.</p>
