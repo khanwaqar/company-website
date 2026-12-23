@@ -1,99 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-  
-  <!-- Home Page -->
-  <url>
-    <loc>https://www.nestcraftsol.com/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
-    <url>
-    <loc>https://www.nestcraftsol.com/about</loc>
-    <lastmod>2025-10-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://www.nestcraftsol.com/services</loc>
-    <lastmod>2025-10-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://www.nestcraftsol.com/work</loc>
-    <lastmod>2025-10-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://www.nestcraftsol.com/contact</loc>
-    <lastmod>2025-10-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url><loc>https://www.nestcraftsol.com/nestcraft-ai</loc><priority>0.8</priority></url>
-  <url><loc>https://www.nestcraftsol.com/commerce360</loc><priority>0.8</priority></url>
-  <url><loc>https://www.nestcraftsol.com/labs</loc><priority>0.8</priority></url>
-  <url><loc>https://www.nestcraftsol.com/partnerships</loc><priority>0.8</priority></url>
-  <url><loc>https://www.nestcraftsol.com/labs/skypulse</loc><priority>0.6</priority></url>
-  <url><loc>https://www.nestcraftsol.com/labs/forexpulse</loc><priority>0.6</priority></url>
-  <url><loc>https://www.nestcraftsol.com/labs/tripverse</loc><priority>0.6</priority></url>
-  <url><loc>https://www.nestcraftsol.com/labs/dealpulse</loc><priority>0.6</priority></url>
-  <url><loc>https://www.nestcraftsol.com/labs/newshub</loc><priority>0.6</priority></url>
-  <url><loc>https://www.nestcraftsol.com/labs/finora</loc><priority>0.6</priority></url>
-  <url><loc>https://www.nestcraftsol.com/labs/careerpilot</loc><priority>0.6</priority></url>
-  <url><loc>https://www.nestcraftsol.com/labs/committeemate</loc><priority>0.6</priority></url>
-
-  <!-- Career Pages -->
-  <url>
-    <loc>https://nestcraftsol.com/careers</loc>
-    <lastmod>2024-01-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://nestcraftsol.com/careers/process</loc>
-    <lastmod>2024-01-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://nestcraftsol.com/careers/team</loc>
-    <lastmod>2024-01-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://nestcraftsol.com/careers/benefits</loc>
-    <lastmod>2024-01-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://nestcraftsol.com/careers/faq</loc>
-    <lastmod>2024-01-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://nestcraftsol.com/privacy-policy</loc>
-    <lastmod>2024-01-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.nestcraftsol.com/</loc></url>
+  <url><loc>https://www.nestcraftsol.com/about</loc></url>
+  <url><loc>https://www.nestcraftsol.com/services</loc></url>
+  <url><loc>https://www.nestcraftsol.com/work</loc></url>
+  <url><loc>https://www.nestcraftsol.com/work/aabroo</loc></url>
+  <url><loc>https://www.nestcraftsol.com/work/restaurant-demo</loc></url>
+  <url><loc>https://www.nestcraftsol.com/work/pos-demo</loc></url>
+  <url><loc>https://www.nestcraftsol.com/labs</loc></url>
+  <url><loc>https://www.nestcraftsol.com/labs/skypulse</loc></url>
+  <url><loc>https://www.nestcraftsol.com/labs/forexpulse</loc></url>
+  <url><loc>https://www.nestcraftsol.com/labs/dealpulse</loc></url>
+  <url><loc>https://www.nestcraftsol.com/labs/newshub</loc></url>
+  <url><loc>https://www.nestcraftsol.com/labs/committeemate</loc></url>
+  <url><loc>https://www.nestcraftsol.com/partnerships</loc></url>
+  <url><loc>https://www.nestcraftsol.com/contact</loc></url>
+  <url><loc>https://www.nestcraftsol.com/privacy-policy</loc></url>
 </urlset>

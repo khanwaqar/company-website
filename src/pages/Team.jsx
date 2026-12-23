@@ -14,7 +14,7 @@ export default function Team() {
         linkedin: 'https://linkedin.com/in/waqarirshadkhan',
         github: 'https://github.com/khanwaqar',
         twitter: 'https://twitter.com/khanwaqar278',
-        website: 'https://nestcraftsol.com'
+        website: 'https://www.nestcraftsol.com'
       }
     },
     // Add more team members as you grow
@@ -186,12 +186,12 @@ export default function Team() {
               great software and helping businesses succeed.
             </p>
             <motion.a
-              href="/careers"
+              href="mailto:nestcraftsol@gmail.com"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="inline-block bg-white text-orange-600 px-8 py-3 rounded-lg font-semibold hover:shadow-lg transition-shadow duration-200"
             >
-              View Open Positions
+              Contact Nestcraft
             </motion.a>
           </div>
         </motion.div>

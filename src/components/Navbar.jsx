@@ -13,8 +13,6 @@ export default function Navbar() {
     { name: 'Services', href: '/services' },
     { name: 'Work', href: '/work' },
     { name: 'Labs', href: '/labs' },
-    { name: 'Nestcraft AI', href: '/nestcraft-ai' },
-    { name: 'Commerce360', href: '/commerce360' },
     { name: 'About', href: '/about' },
     { name: 'Contact', href: '/contact' }
   ]

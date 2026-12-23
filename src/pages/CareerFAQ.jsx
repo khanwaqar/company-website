@@ -189,12 +189,12 @@ export default function CareerFAQ() {
                 Email Our Team
               </motion.a>
               <motion.a
-                href="/careers"
+                href="mailto:nestcraftsol@gmail.com"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className="inline-block bg-transparent border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-orange-600 transition-all duration-200"
               >
-                View Open Positions
+                Contact Nestcraft
               </motion.a>
             </div>
           </div>

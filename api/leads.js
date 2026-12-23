@@ -93,7 +93,7 @@ module.exports = async function handler(req, res) {
           from: process.env.LEAD_FROM_EMAIL,
           to: [process.env.LEAD_TO_EMAIL],
           reply_to: email,
-          subject: type === 'product_interest' ? `Product interest: ${interest || 'Nestcraft AI'}` : 'New Nestcraft project enquiry',
+          subject: type === 'product_interest' ? `Product interest: ${interest || 'Nestcraft product'}` : 'New Nestcraft project enquiry',
           text: [
             `Type: ${type}`,
             `Name: ${name}`,

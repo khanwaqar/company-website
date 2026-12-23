@@ -22,10 +22,11 @@ export default function SEO({
       <meta name="googlebot" content="index, follow" />
       <meta name="language" content="en" />
       <meta name="rating" content="general" />
+      {url && <link rel="canonical" href={url} />}
 
       {/* Open Graph */}
       <meta property="og:type" content="website" />
-      <meta property="og:site_name" content="Nest Craft Solutions" />
+      <meta property="og:site_name" content="Nestcraft Solutions" />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       {url && <meta property="og:url" content={url} />}
@@ -57,19 +58,14 @@ export default function SEO({
           "@graph": [
             {
               "@type": "Organization",
-              "@id": "https://nestcraftsol.com/#organization",
-              name: "Nest Craft Solutions",
-              url: "https://nestcraftsol.com",
+              "@id": "https://www.nestcraftsol.com/#organization",
+              name: "Nestcraft Solutions (SMC-Private) Ltd.",
+              url: "https://www.nestcraftsol.com",
               logo: {
                 "@type": "ImageObject",
-                url: "https://nestcraftsol.com/assets/logo/logo1.png",
+                url: "https://www.nestcraftsol.com/assets/logo/logo1.png",
               },
               description,
-              address: {
-                "@type": "PostalAddress",
-                addressLocality: "Remote",
-                addressCountry: "Worldwide",
-              },
               contactPoint: {
                 "@type": "ContactPoint",
                 telephone: "+92-346-590-9523",
@@ -85,11 +81,11 @@ export default function SEO({
             },
             {
               "@type": "WebSite",
-              "@id": "https://nestcraftsol.com/#website",
-              url: "https://nestcraftsol.com",
-              name: "Nest Craft Solutions",
+              "@id": "https://www.nestcraftsol.com/#website",
+              url: "https://www.nestcraftsol.com",
+              name: "Nestcraft Solutions",
               description,
-              publisher: { "@id": "https://nestcraftsol.com/#organization" },
+              publisher: { "@id": "https://www.nestcraftsol.com/#organization" },
             },
           ],
         })}

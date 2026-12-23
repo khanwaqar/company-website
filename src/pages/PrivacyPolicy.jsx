@@ -55,7 +55,7 @@ To exercise these rights, contact us at nestcraftsol@gmail.com`
       <Helmet>
         <title>Privacy Policy – Nestcraft Solutions</title>
         <meta name="description" content="Read how Nestcraft Solutions handles information submitted through this website and its third-party services." />
-        <link rel="canonical" href="https://nestcraftsol.com/privacy-policy" />
+        <link rel="canonical" href="https://www.nestcraftsol.com/privacy-policy" />
       </Helmet>
 
       <div className="container mx-auto px-6 max-w-4xl">

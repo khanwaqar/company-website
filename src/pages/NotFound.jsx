@@ -1,11 +1,17 @@
 // pages/NotFound.jsx
 import { motion } from 'framer-motion'
+import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 import { FaHome, FaSearch, FaEnvelope, FaRocket } from 'react-icons/fa'
 
 export default function NotFound() {
   return (
     <section className="min-h-screen bg-gradient-to-br from-orange-50 via-blue-50 to-white flex items-center justify-center px-6">
+      <Helmet>
+        <title>Page Not Found | Nestcraft Solutions</title>
+        <meta name="description" content="The requested page could not be found. Explore Nestcraft Solutions services, work or contact information." />
+        <meta name="robots" content="noindex, follow" />
+      </Helmet>
       <div className="container mx-auto max-w-4xl">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -85,11 +91,11 @@ export default function NotFound() {
 
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
               <Link
-                to="/careers"
+                to="/services"
                 className="inline-flex items-center space-x-3 bg-white text-gray-700 px-8 py-4 rounded-lg font-semibold border border-gray-300 hover:border-orange-500 hover:text-orange-600 transition-all duration-200"
               >
                 <FaRocket className="w-5 h-5" />
-                <span>View Careers</span>
+                <span>Explore Services</span>
               </Link>
             </motion.div>
           </motion.div>

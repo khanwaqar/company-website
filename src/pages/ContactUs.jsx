@@ -76,8 +76,8 @@ export default function ContactPage() {
     },
     {
       icon: FaPhone,
-      title: "Quick Response",
-      description: "Reply within 24 hours",
+      title: "Enquiry follow-up",
+      description: "We will follow up by email",
       action: null,
       color: "from-green-500 to-green-600"
     }
@@ -88,7 +88,7 @@ export default function ContactPage() {
       <Helmet>
         <title>Discuss Your Project – Nestcraft Solutions</title>
         <meta name="description" content="Discuss a website, e-commerce or custom business software project with Nestcraft Solutions. We work remotely with businesses in Pakistan and worldwide." />
-        <link rel="canonical" href="https://nestcraftsol.com/contact" />
+        <link rel="canonical" href="https://www.nestcraftsol.com/contact" />
       </Helmet>
 
       {/* Enhanced Hero Section */}
@@ -261,6 +261,8 @@ export default function ContactPage() {
               </div>
             ) : !contactDraft ? (
               <motion.form
+                method="post"
+                action="/api/leads"
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
@@ -386,7 +388,7 @@ export default function ContactPage() {
                 </motion.button>
 
                 <p className="text-center text-sm text-gray-500 mt-4">
-                  Secure storage is attempted first. If it is unavailable, your details are not sent and you can use an email or WhatsApp draft instead.
+                  Your enquiry is sent securely and stored only when secure storage is available. If storage is unavailable, your details are not sent; you can choose to open an email or WhatsApp draft instead. See our <a href="/privacy-policy" className="underline">Privacy Policy</a>.
                 </p>
                 {submissionError && <p role="alert" className="mt-3 text-center text-sm text-amber-800">{submissionError} You can still prepare an email or WhatsApp draft below.</p>}
               </motion.form>

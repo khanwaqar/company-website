@@ -1,5 +1,6 @@
 import { Helmet } from 'react-helmet-async'
 import { Link, useParams } from 'react-router-dom'
+import NotFound from './NotFound'
 
 export default function WorkPage() {
   const { slug } = useParams()
@@ -40,12 +41,14 @@ export default function WorkPage() {
   const projects = featuredDemos
   const selectedProject = featuredDemos.find((project) => project.id === slug)
 
+  if (slug && !selectedProject) return <NotFound />
+
   return (
     <main className="min-h-screen bg-gray-50 pt-28 pb-16">
       <Helmet>
-        <title>Work & Demonstrations | Nestcraft Solutions</title>
-        <meta name="description" content="Explore Aabroo Hijab, Cedar & Stone restaurant website demo and the Point of Sale retail demonstration from Nestcraft Solutions." />
-        <link rel="canonical" href="https://nestcraftsol.com/work" />
+        <title>{selectedProject ? `${selectedProject.projectName} | Nestcraft Work` : 'Work & Demonstrations | Nestcraft Solutions'}</title>
+        <meta name="description" content={selectedProject ? selectedProject.overview : 'Explore an in-house e-commerce brand and clearly labeled fictional website and retail software demonstrations from Nestcraft Solutions.'} />
+        <link rel="canonical" href={`https://www.nestcraftsol.com${selectedProject ? `/work/${slug}` : '/work'}`} />
       </Helmet>
       {slug && selectedProject ? <header className="bg-gray-900 px-6 py-16 text-center text-white"><p className="mb-3 text-sm uppercase tracking-widest text-orange-300">{selectedProject.status}</p><h1 className="mb-4 text-4xl font-bold md:text-5xl">{selectedProject.projectName}</h1><p className="mx-auto max-w-3xl text-lg text-gray-300">{selectedProject.overview}</p></header> : <header className="bg-gray-900 px-6 py-16 text-center text-white">
         <h1 className="mb-4 text-4xl font-bold md:text-5xl">Selected projects & demos</h1>

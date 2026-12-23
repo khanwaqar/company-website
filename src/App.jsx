@@ -11,7 +11,7 @@ import Contact from './pages/ContactUs'
 import AboutPage from './pages/AboutPage'
 import NotFound from './pages/NotFound'
 import PrivacyPolicy from './pages/PrivacyPolicy'
-import { AIPage, CommercePage, LabsPage, PartnershipsPage, ProjectDetailPage } from './pages/Innovation'
+import { LabsPage, PartnershipsPage, ProjectDetailPage } from './pages/Innovation'
 import WhatsAppChat from './components/WhatsappChat'
 import TawkTo from './components/TawkTo'
 
@@ -19,9 +19,9 @@ import TawkTo from './components/TawkTo'
 const siteConfig = {
   title: "Nestcraft Solutions | Software Development & AI Engineering",
   description: "Your trusted software development and AI engineering partner for custom software, product innovation and intelligent automation.",
-  url: "https://nestcraftsol.com",
-  image: "https://nestcraftsol.com/assets/logo/logo1.png",
-  author: "Nest Craft Solutions",
+  url: "https://www.nestcraftsol.com",
+  image: "https://www.nestcraftsol.com/assets/logo/logo1.png",
+  author: "Nestcraft Solutions",
   keywords: "business websites, e-commerce development, custom business software, POS, inventory, remote software development, Nestcraft Solutions",
   twitterHandle: "@nestcraft",
   locale: "en_US",
@@ -57,10 +57,11 @@ function Layout() {
         <meta name="googlebot" content="index, follow" />
         <meta name="language" content="en" />
         <meta name="rating" content="general" />
+        <link rel="canonical" href={`${siteConfig.url}${location.pathname === '/' ? '/' : location.pathname.replace(/\/$/, '')}`} />
         
         {/* Open Graph */}
         <meta property="og:type" content={siteConfig.type} />
-        <meta property="og:site_name" content="Nest Craft Solutions" />
+        <meta property="og:site_name" content="Nestcraft Solutions" />
         <meta property="og:locale" content={siteConfig.locale} />
         
         {/* Twitter */}
@@ -85,18 +86,14 @@ function Layout() {
             "@graph": [
               {
                 "@type": "Organization",
-                "@id": "https://nestcraftsol.com/#organization",
+                "@id": "https://www.nestcraftsol.com/#organization",
                 "name": "Nestcraft Solutions (SMC-Private) Ltd.",
-                "url": "https://nestcraftsol.com",
+                "url": "https://www.nestcraftsol.com",
                 "logo": {
                   "@type": "ImageObject",
-                  "url": "https://nestcraftsol.com/assets/logo/logo1.png"
+                  "url": "https://www.nestcraftsol.com/assets/logo/logo1.png"
                 },
                 "description": siteConfig.description,
-                "address": {
-                  "@type": "PostalAddress",
-                  "addressCountry": "PK"
-                },
                 "contactPoint": {
                   "@type": "ContactPoint",
                   "telephone": "+92-346-590-9523",
@@ -105,18 +102,18 @@ function Layout() {
                   "availableLanguage": "en"
                 },
                 "sameAs": [
-                  "https://linkedin.com/in/waqarirshadkhan",
-                  "https://github.com/khanwaqar",
-                  "https://twitter.com/khanwaqar278"
+                  "https://www.linkedin.com/company/109730088",
+                  "https://github.com/nestcraftsol",
+                  "https://x.com/NestCraftSol"
                 ]
               },
               {
                 "@type": "WebSite",
-                "@id": "https://nestcraftsol.com/#website",
-                "url": "https://nestcraftsol.com",
-                "name": "Nest Craft Solutions",
+                "@id": "https://www.nestcraftsol.com/#website",
+                "url": "https://www.nestcraftsol.com",
+                "name": "Nestcraft Solutions",
                 "description": siteConfig.description,
-                "publisher": { "@id": "https://nestcraftsol.com/#organization" }
+                "publisher": { "@id": "https://www.nestcraftsol.com/#organization" }
               }
             ]
           })}
@@ -141,8 +138,6 @@ function Layout() {
           <Route path="/work/:slug" element={<PageWrapper><Work /></PageWrapper>} />
           <Route path="/labs" element={<PageWrapper><LabsPage /></PageWrapper>} />
           <Route path="/labs/:slug" element={<PageWrapper><ProjectDetailPage /></PageWrapper>} />
-          <Route path="/nestcraft-ai" element={<PageWrapper><AIPage /></PageWrapper>} />
-          <Route path="/commerce360" element={<PageWrapper><CommercePage /></PageWrapper>} />
           <Route path="/partnerships" element={<PageWrapper><PartnershipsPage /></PageWrapper>} />
           <Route path="/contact" element={
             <PageWrapper><Contact /></PageWrapper>

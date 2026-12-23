@@ -22,8 +22,6 @@ export default function Footer() {
     { name: "Services", href: "/services" },
     { name: "Work", href: "/work" },
     { name: "Labs", href: "/labs" },
-    { name: "Nestcraft AI", href: "/nestcraft-ai" },
-    { name: "Commerce360", href: "/commerce360" },
     { name: "Agency partnerships", href: "/partnerships" },
     { name: "About", href: "/about" },
     { name: "Contact", href: "/contact" },
