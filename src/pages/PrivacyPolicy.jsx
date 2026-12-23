@@ -144,7 +144,7 @@ To exercise these rights, contact us at nestcraftsol@gmail.com`
           >
             <h3 className="text-lg font-bold text-gray-900 mb-3">Third-Party Services</h3>
             <p className="text-gray-600 text-sm leading-relaxed">
-              Securely stored form submissions are processed by Supabase as our database service. The website also uses Google Analytics and LinkedIn Insight Tag; these services may process usage and device information under their respective privacy policies. Email and WhatsApp drafts are handled by those providers only if you choose to send them.
+              Securely stored form submissions are processed by Supabase as our database service. The website also uses Google Analytics and LinkedIn Insight Tag. When a Meta Pixel ID is configured, Meta Pixel may process website usage and device information, including page views and contact interactions, under Meta's privacy terms. These analytics and advertising services may process usage and device information under their respective privacy policies. Email and WhatsApp drafts are handled by those providers only if you choose to send them.
             </p>
           </motion.div>
 

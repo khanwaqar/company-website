@@ -5,6 +5,7 @@ import { FaPaperPlane, FaCalendarAlt, FaEnvelope, FaRocket, FaUsers, FaLightbulb
 import { FiMessageSquare, FiUser, FiMail, FiDollarSign, FiClock, FiArrowRight } from 'react-icons/fi'
 import SEO from '../components/SEO'
 import { emailDraftUrl, formatContactDraft, whatsappDraftUrl } from '../lib/contactDraft'
+import { trackMetaEvent } from '../lib/metaPixel'
 
 export default function ContactPage() {
   const [formState, setFormState] = useState({
@@ -34,6 +35,7 @@ export default function ContactPage() {
     setIsSubmitting(true)
     setSubmissionError('')
     try {
+      const website = new FormData(e.currentTarget).get('website')
       const response = await fetch('/api/leads', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
@@ -41,12 +43,13 @@ export default function ContactPage() {
           type: 'project_enquiry',
           ...formState,
           message: formState.message,
-          website: new FormData(e.currentTarget).get('website'),
+          website,
           source: window.location.pathname,
         }),
       })
       const result = await response.json()
       if (!response.ok) throw new Error(result.error || 'Your enquiry could not be recorded.')
+      if (result.accepted === true && !website) trackMetaEvent('Lead')
       setNotificationSent(Boolean(result.notificationSent))
       setSubmitted(true)
       window.gtag?.('event', 'lead_recorded', { event_category: 'lead', event_label: 'contact_enquiry' })

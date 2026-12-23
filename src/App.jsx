@@ -14,6 +14,7 @@ import PrivacyPolicy from './pages/PrivacyPolicy'
 import { LabsPage, PartnershipsPage, ProjectDetailPage } from './pages/Innovation'
 import WhatsAppChat from './components/WhatsappChat'
 import TawkTo from './components/TawkTo'
+import MetaPixel from './components/MetaPixel'
 
 // 🔥 CLEANED: No trailing spaces anywhere
 const siteConfig = {
@@ -48,6 +49,7 @@ function Layout() {
 
   return (
     <div className="min-h-screen bg-white">
+      <MetaPixel />
       {/* Global SEO Meta Tags (fallback) */}
       <Helmet>
         <meta charSet="UTF-8" />
