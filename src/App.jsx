@@ -7,6 +7,7 @@ import Footer from './components/Footer'
 import Home from './pages/Home'
 import Services from './pages/Services'
 import Work from './pages/Work'
+import CopilotDemo from './pages/CopilotDemo'
 import Contact from './pages/ContactUs'
 import AboutPage from './pages/AboutPage'
 import NotFound from './pages/NotFound'
@@ -138,6 +139,7 @@ function Layout() {
             <PageWrapper><Work /></PageWrapper>
           } />
           <Route path="/work/:slug" element={<PageWrapper><Work /></PageWrapper>} />
+          <Route path="/copilot-demo" element={<PageWrapper><CopilotDemo /></PageWrapper>} />
           <Route path="/labs" element={<PageWrapper><LabsPage /></PageWrapper>} />
           <Route path="/labs/:slug" element={<PageWrapper><ProjectDetailPage /></PageWrapper>} />
           <Route path="/partnerships" element={<PageWrapper><PartnershipsPage /></PageWrapper>} />
