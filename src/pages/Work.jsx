@@ -37,6 +37,15 @@ export default function WorkPage() {
       imageAlt: 'Screenshot of the interactive POS demo dashboard with fictional sample data',
       demo: 'https://pos-demo.nestcraftsol.com',
     },
+    {
+      id: 'business-copilot',
+      projectName: 'Nestcraft Business Copilot',
+      status: 'Internal prototype · public simulation',
+      overview: 'Nestcraft’s internal Business Copilot prototype brings public-source lead discovery, review before research, knowledge-grounded questions about approved company information, and draft-only outreach into one private workspace. The public walkthrough uses fictional data and does not connect to the live service.',
+      features: ['Discover potential leads from public sources with evidence shown for review', 'Ask questions grounded in approved Nestcraft reference documents', 'Prepare outreach drafts for human review; no automatic sending'],
+      techStack: { app: 'Node.js / Express', search: 'SearXNG', localAI: 'Ollama · Qwen3', knowledge: 'PostgreSQL · pgvector' },
+      demo: '/copilot-demo',
+    },
   ]
   const projects = featuredDemos
   const selectedProject = featuredDemos.find((project) => project.id === slug)
@@ -45,8 +54,9 @@ export default function WorkPage() {
     aabroo: 'Aabroo is Nestcraft’s in-house modest-wear brand, with an e-commerce storefront for product browsing, carts and customer information.',
     'restaurant-demo': 'A fictional restaurant website demo with sample menu, prices, hours and illustrative location details. It does not collect reservations.',
     'pos-demo': 'An interactive retail sandbox with fictional sample data for exploring point-of-sale and inventory workflows. It is not a production system.',
+    'business-copilot': 'Nestcraft’s internal Business Copilot prototype for evidence-backed lead review and questions grounded in approved company documents. The public demo is simulated and uses fictional data.',
   }
-  const pageDescription = selectedProject ? detailDescriptions[slug] : 'View Aabroo, Nestcraft’s in-house modest-wear e-commerce brand, and clearly labeled fictional restaurant and point-of-sale demos.'
+  const pageDescription = selectedProject ? detailDescriptions[slug] : 'View Nestcraft’s in-house brand, clearly labeled demonstrations, and an internal Business Copilot prototype with a safe simulated walkthrough.'
 
   if (slug && !selectedProject) return <NotFound />
 
@@ -71,10 +81,10 @@ export default function WorkPage() {
               <h2 className="mb-2 text-xl font-bold text-gray-900">{project.projectName}</h2>
               <p className="mb-4 text-gray-600">{project.overview || project.projectDesc}</p>
               {project.features?.length > 0 && <ul className="mb-4 list-inside list-disc space-y-1 text-sm text-gray-600">{project.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>}
-              <p className="mb-4 text-sm text-gray-600"><strong>Business problem:</strong> {project.id === 'aabroo' ? 'A modest fashion business needs a digital storefront and workflows to support product discovery and customer orders.' : project.id === 'restaurant-demo' ? 'A restaurant needs a clear, mobile-friendly place to present its identity, menu and visitor information.' : 'Retailers need a simple way to explore sales and inventory workflows in a low-risk demonstration environment.'}</p>
+              <p className="mb-4 text-sm text-gray-600"><strong>Business problem:</strong> {project.id === 'aabroo' ? 'A modest fashion business needs a digital storefront and workflows to support product discovery and customer orders.' : project.id === 'restaurant-demo' ? 'A restaurant needs a clear, mobile-friendly place to present its identity, menu and visitor information.' : project.id === 'business-copilot' ? 'Nestcraft’s internal team needs a workspace to review potential leads and consult approved company information.' : 'Retailers need a simple way to explore sales and inventory workflows in a low-risk demonstration environment.'}</p>
               {stack && <p className="mb-4 text-sm text-gray-700"><strong>Stack:</strong> {stack}</p>}
               <div className="flex flex-wrap gap-4">
-                {project.demo && <a className="font-semibold text-orange-700 underline" href={project.demo} target="_blank" rel="noopener noreferrer">{project.status === 'In-house brand' ? 'Visit storefront' : 'Open demo'}</a>}
+                {project.demo && (project.demo.startsWith('/') ? <Link className="font-semibold text-orange-700 underline" to={project.demo}>Open simulated demo ↗</Link> : <a className="font-semibold text-orange-700 underline" href={project.demo} target="_blank" rel="noopener noreferrer">{project.status === 'In-house brand' ? 'Visit storefront' : 'Open demo'}</a>)}
                 {project.code && <a className="font-semibold text-orange-700 underline" href={project.code} target="_blank" rel="noopener noreferrer">View source</a>}
                 <Link className="font-semibold text-orange-700 underline" to={`/work/${project.id}`}>Detailed project ↗</Link>
               </div>
