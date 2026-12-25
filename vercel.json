@@ -43,6 +43,10 @@
       "dest": "/googledf11324b1825db6d.html"
     },
     {
+      "src": "^/cy9gqbju4ydjl7vhkwzgvx9jo6jutr\\.html$",
+      "dest": "/cy9gqbju4ydjl7vhkwzgvx9jo6jutr.html"
+    },
+    {
       "src": "/(.*)",
       "dest": "/index.html"
     }
