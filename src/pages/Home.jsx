@@ -17,12 +17,12 @@ const platforms = ['PHP · Symfony · Laravel', 'React · Next.js', 'Node.js · 
 
 export default function Home() {
   return <main className="nc-page">
-    <SEO title="Software Development & AI Engineering | Nestcraft Solutions" description="Remote software development, websites, mobile apps, business systems and AI automation for agencies and growing businesses in Pakistan and worldwide." url="https://www.nestcraftsol.com/" image="https://www.nestcraftsol.com/assets/images/Hero.jpg" />
+    <SEO title="Nestcraft Solutions Pakistan | Custom Software & AI Development" description="Nestcraft Solutions is based in Rawalpindi, Pakistan, and builds custom web applications, business software, e-commerce platforms and practical AI automation for businesses and agencies locally and internationally." url="https://www.nestcraftsol.com/" image="https://www.nestcraftsol.com/assets/images/Hero.jpg" />
     <section className="nc-hero">
       <div className="nc-wrap nc-hero-grid"><div className="nc-hero-copy">
         <span className="nc-eyebrow"><i/> SOFTWARE · AI · PRODUCT INNOVATION</span>
-        <h1>Your trusted software development <em>& AI engineering partner</em></h1>
-        <p>We help agencies, startups and growing businesses build, modernize and scale digital products through reliable software engineering, intelligent automation and AI-powered solutions.</p>
+        <h1>Nestcraft Solutions: software development <em>& AI engineering</em></h1>
+        <p>Based in Rawalpindi, Pakistan, we help agencies, startups and growing businesses build, modernize and scale digital products through reliable software engineering, intelligent automation and practical AI solutions.</p>
         <div className="nc-actions"><Link className="nc-button" to="/contact">Book a free consultation <span>↗</span></Link><Link className="nc-button nc-button-quiet" to="/work">Explore our work <span>→</span></Link></div>
         <div className="nc-regions"><span>Working across</span> UK <b>·</b> Europe <b>·</b> North America <b>·</b> GCC <b>·</b> Pakistan</div>
       </div><div className="nc-hero-art"><img src="/assets/images/Hero.jpg" alt="Nestcraft software engineering and digital product team" /><div className="nc-art-label"><span>BUILD WITH INTENT</span><strong>Ideas into<br/>intelligent products.</strong><Link to="/labs">Discover our labs ↗</Link></div><div className="nc-art-mark">N<span>.</span></div></div></div>

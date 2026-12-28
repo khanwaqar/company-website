@@ -19,8 +19,8 @@ import MetaPixel from './components/MetaPixel'
 
 // 🔥 CLEANED: No trailing spaces anywhere
 const siteConfig = {
-  title: "Nestcraft Solutions | Software Development & AI Engineering",
-  description: "Remote software development and AI engineering for businesses and agencies in Pakistan and internationally.",
+  title: "Nestcraft Solutions Pakistan | Software Development & AI Engineering",
+  description: "Nestcraft Solutions is a software development company based in Rawalpindi, Pakistan, building custom web applications, business software, e-commerce platforms and practical AI automation for businesses and agencies in Pakistan and internationally.",
   url: "https://www.nestcraftsol.com",
   image: "https://www.nestcraftsol.com/assets/logo/logo1.png",
   author: "Nestcraft Solutions",
@@ -90,13 +90,16 @@ function Layout() {
               {
                 "@type": "Organization",
                 "@id": "https://www.nestcraftsol.com/#organization",
-                "name": "Nestcraft Solutions (SMC-Private) Ltd.",
+                "name": "Nestcraft Solutions",
+                "legalName": "Nestcraft Solutions (SMC-Private) Ltd.",
+                "alternateName": ["Nestcraft Solutions Pakistan", "Nest Craft Solutions"],
                 "url": "https://www.nestcraftsol.com",
                 "logo": {
                   "@type": "ImageObject",
                   "url": "https://www.nestcraftsol.com/assets/logo/logo1.png"
                 },
                 "description": siteConfig.description,
+                "areaServed": [{ "@type": "Country", "name": "Pakistan" }, { "@type": "Country", "name": "United Kingdom" }, { "@type": "Place", "name": "Europe" }, { "@type": "Place", "name": "North America" }, { "@type": "Place", "name": "Gulf Cooperation Council" }],
                 "contactPoint": {
                   "@type": "ContactPoint",
                   "telephone": "+92-346-590-9523",
