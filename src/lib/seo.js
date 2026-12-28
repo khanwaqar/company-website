@@ -1,10 +1,10 @@
 // lib/seo.js
 export const siteConfig = {
-  title: "Nest Craft Solutions - Web & Mobile App Development Agency",
-  description: "Nest Craft Solutions builds scalable web applications, mobile apps, and SaaS platforms. Full-stack development with React, Node.js, and cloud technologies.",
-  url: "https://nestcraft.com",
-  image: "/og-image.jpg",
-  author: "Nest Craft Solutions",
+  title: "Nestcraft Solutions Pakistan | Software Development & AI Engineering",
+  description: "Nestcraft Solutions is a software development company based in Rawalpindi, Pakistan, building custom web applications, business software, e-commerce platforms and practical AI automation.",
+  url: "https://www.nestcraftsol.com/",
+  image: "https://www.nestcraftsol.com/assets/images/Hero.jpg",
+  author: "Nestcraft Solutions",
   keywords: "web development, mobile app development, SaaS, React, Node.js, full-stack development, software agency",
   twitterHandle: "@nestcraft",
   locale: "en_US",
@@ -30,7 +30,7 @@ export const generateSeoMeta = (pageMeta = {}) => {
     "og:image": meta.image,
     "og:url": meta.url,
     "og:type": meta.type,
-    "og:site_name": "Nest Craft Solutions",
+    "og:site_name": "Nestcraft Solutions",
     "og:locale": meta.locale,
     
     // Twitter Card
